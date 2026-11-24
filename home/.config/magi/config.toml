@@ -163,6 +163,15 @@ interval = "10m"
 # a small Rust crate; it is not an opt-out (`0` would be).
 [disk]
 min_free_bytes = 3221225472
+# The floor above decides whether a run may START. This decides when magi
+# starts COLLECTING (shared build cache down to half its cap, build outputs
+# left in finished runs' worktrees): below 30 GiB free. They were one number
+# until magi v0.269.1; on 2026-11-28 minipc's 952 GB disk went down to 2.9 GB
+# free, with collection waking only at the 3 GiB floor and stopping at it.
+# Needs magi >= 0.269.1: an older magi refuses the unknown key, so update magi
+# before pulling this. On a disk smaller than 30 GiB (the Arch laptop) free
+# space never reaches it, so collection there is always on.
+reclaim_free_bytes = 32212254720
 
 # Every checkout on this machine is jj-colocated, and jj keeps git's HEAD
 # detached at the working-copy commit - so magi can never infer the base branch
