@@ -271,6 +271,7 @@ function Set-RequiredEnv {
   $targetPaths = @(
     "${env:USERPROFILE}\scoop\shims",
     "${env:USERPROFILE}\.cargo\bin",
+    "${env:USERPROFILE}\.local\bin",
     "${env:USERPROFILE}\.deno\bin",
     "${env:USERPROFILE}\.bun\bin",
     "${env:USERPROFILE}\go\bin",
