@@ -83,6 +83,7 @@
 
 # others
 /home/.claude/plugins/store/
+/home/.codex/auth.json.lock
 /home/.codex/auth.lock
 /home/.codex/herdr-agent-state.ps1
 /home/.codex/hooks.json
@@ -114,20 +115,21 @@
 /home/.config/settings
 /home/.config/shun/config.local.toml
 /home/.config/tool_state
+/home/.config/uv/uv-receipt.json
 /home/.config/yazi/plugins/
 /home/.gemini/antigravity-cli/antigravity-oauth-token
 /home/.gemini/antigravity-cli/knowledge/knowledge.lock
 /home/.gemini/antigravity-cli/settings.json
 /home/.gemini/config/hooks.json
 /home/.gemini/config/hooks/herdr-agent-state.ps1
-/home/.omp/agent/extensions/herdr-omp-agent-state.ts
-/home/.omp/plugins/cache/
-/home/.omp/update/install.lock
-/home/.config/uv/uv-receipt.json
 /home/.omp/agent/codex-client-version.json
+/home/.omp/agent/extensions/herdr-omp-agent-state.ts
+/home/.omp/agent/transcripts.db
 /home/.omp/marketplaces.json
+/home/.omp/plugins/cache/
 /home/.omp/plugins/installed_plugins.json
 /home/.omp/plugins/node_modules/pstack
 /home/.omp/plugins/omp-plugins.lock.json
 /home/.omp/update/auto-update.json
 /home/.omp/update/auto-update.log
+/home/.omp/update/install.lock

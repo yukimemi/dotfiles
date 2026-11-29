@@ -436,7 +436,9 @@ is `$script:YukimemiTools` in that file). Typing one of them at the prompt when 
 missing asks `[Y/n]`, downloads the latest GitHub release binary for the
 current platform (Windows x64, Linux x64, macOS arm64) into `~/.local/bin`,
 and runs the command. Scripts and `Get-Command` calls from scripts never
-trigger it. On other platforms it points to `cargo install <tool>`.
+trigger it. To install Engawa without starting the chat, type `engawa --version`
+and accept the prompt. On platforms without a release binary, install it
+with `cargo install engawa-chat`.
 
 Windows setup leaves `renri` and `omp-deck` to this first-use installer. It
 uses the same GitHub release installer without prompting for missing

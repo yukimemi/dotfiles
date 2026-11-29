@@ -9,7 +9,8 @@ function Install-YukimemiTool {
   } elseif ($IsMacOS -and $arch -eq "Arm64") {
     @{ Triple = "aarch64-apple-darwin"; Ext = "tar.gz"; Exe = $Name }
   } else {
-    Write-Warning "No pre-built $Name release for this platform ($arch). Try: cargo install $Name"
+    $crate = if ($Name -eq "engawa") { "engawa-chat" } else { $Name }
+    Write-Warning "No pre-built $Name release for this platform ($arch). Try: cargo install $crate"
     return $null
   }
 

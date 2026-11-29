@@ -1,7 +1,7 @@
 # =============================================================================
 # File        : config.toml
 # Author      : yukimemi
-# Last Change : 2026/10/21 10:26:21.
+# Last Change : 2026/11/29 22:50:59.
 # =============================================================================
 
 # rvpm config — https://github.com/yukimemi/rvpm#configuration
@@ -348,11 +348,7 @@ lazy = true
 [[plugins]]
 url = "https://github.com/saghen/blink.cmp"
 on_event = "InsertEnter"
-depends = [
-  "blink.lib",
-  "blink-ripgrep.nvim",
-  "blink.compat",
-]
+depends = ["blink.lib", "blink-ripgrep.nvim", "blink.compat"]
 build = "cargo build --release"
 rev = "v1"
 
@@ -977,10 +973,6 @@ url = "https://github.com/echasnovski/mini.base16"
 lazy = true
 
 [[plugins]]
-url = "https://github.com/eddyekofo94/gruvbox-flat.nvim"
-lazy = true
-
-[[plugins]]
 url = "https://github.com/eihigh/vim-aomi-grayscale"
 lazy = true
 
@@ -1288,3 +1280,6 @@ lazy = true
 url = "https://github.com/lambdalisue/vim-suda"
 on_cmd = ["/^Suda/"]
 
+[[plugins]]
+url = "https://github.com/yukimemi/engawa.nvim"
+on_cmd = ["Engawa"]

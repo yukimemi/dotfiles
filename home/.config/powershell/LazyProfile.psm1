@@ -634,7 +634,7 @@ if (Get-Module PSReadLine) {
 # --- Auto-install yukimemi's Rust tools on command-not-found ---
 # Typing one of these at the prompt when it isn't on PATH offers to download
 # the latest GitHub release binary into ~/.local/bin, then runs the command.
-$script:YukimemiTools = @("yui", "rvpm", "todoke", "shikigami", "shoka", "magi", "kata", "renri", "kagi", "hari", "omp-deck", "mihari")
+$script:YukimemiTools = @("yui", "rvpm", "todoke", "shikigami", "shoka", "magi", "kata", "renri", "kagi", "hari", "omp-deck", "mihari", "engawa")
 
 . (Join-Path $PSScriptRoot "Install-YukimemiTool.ps1")
 
@@ -691,7 +691,7 @@ function Register-LazyCompletion {
   }
 }
 
-# kagi and omp-deck have no `completion` subcommand.
-Register-LazyCompletion ($script:YukimemiTools | Where-Object { $_ -notin "kagi", "omp-deck" })
+# These tools have no `completion` subcommand.
+Register-LazyCompletion ($script:YukimemiTools | Where-Object { $_ -notin "kagi", "omp-deck", "engawa" })
 
 Export-ModuleMember -Function * -Alias *
