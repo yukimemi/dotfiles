@@ -25,7 +25,7 @@ hash = "c2f4f4aca257dcceafa9e3b828dbf1c9"
 
 [[plugin.deps]]
 use = "mikavilpas/easyjump.yazi:easyjump"
-rev = "8e7f647"
+rev = "434e4e1"
 hash = "e19be8be472a25e08c18c2bea938f400"
 
 [flavor]

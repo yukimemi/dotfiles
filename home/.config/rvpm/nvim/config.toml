@@ -1,7 +1,7 @@
 # =============================================================================
 # File        : config.toml
 # Author      : yukimemi
-# Last Change : 2026/12/06 23:34:07.
+# Last Change : 2026/12/07 11:07:16.
 # =============================================================================
 
 # rvpm config — https://github.com/yukimemi/rvpm#configuration
@@ -194,3 +194,4 @@ on_cmd = "/^Noren.*$/"
 on_map = [{ lhs = "<F12>", mode = ["n", "t"], desc = "Toggle Noren" }]
 dev = true
 dst = "~/src/github.com/yukimemi/noren.nvim"
+
