@@ -1,51 +1,51 @@
-symbolPreset: nerd
-theme:
-  dark: dark-tokyo-night
-setupVersion: 3
+ask:
+  notify: "off"
 autolearn:
   enabled: true
-modelRoles:
-  smol: openai-codex/gpt-6.2-sol
-  slow: anthropic/claude-opus-5-5
-  plan: openai-codex/gpt-6.2-astra
-  default: anthropic/claude-fable-5-2
-  designer: anthropic/claude-opus-5-5
-  tiny: deepseek/deepseek-v4-flash
-  advisor: openai-codex/gpt-6.2-astra
-  vision: anthropic/claude-opus-5-5
-defaultThinkingLevel: auto
-memory:
-  backend: local
-hideThinkingBlock: true
-tui:
-  scrollbackRebuild: false
-statusLine:
-  separator: slash
-  transparent: false
-colorBlindMode: true
-display:
-  showTokenUsage: true
-  shimmer: kitt
 browser:
   headless: false
   relay: true
-composer:
-  shape: rail
-dev:
-  autoqaConsent: granted
-extendedContext: true
-collab:
-  autoStart: control
-completion:
-  notify: "off"
-ask:
-  notify: "off"
-startup:
-  quiet: true
-marketplace:
-  autoUpdate: auto
 codexResets:
   autoRedeem5h: "no"
   autoRedeemWeekly: "no"
+collab:
+  autoStart: control
+colorBlindMode: true
+completion:
+  notify: "off"
+composer:
+  shape: rail
+defaultThinkingLevel: auto
+dev:
+  autoqaConsent: granted
+display:
+  shimmer: kitt
+  showTokenUsage: true
+extendedContext: false
+hideThinkingBlock: true
+marketplace:
+  autoUpdate: auto
+memory:
+  backend: local
+modelRoles:
+  advisor: openai-codex/gpt-6.2-astra
+  default: anthropic/claude-sonnet-5-5
+  designer: anthropic/claude-opus-5-5
+  plan: openai-codex/gpt-6.2-astra
+  slow: anthropic/claude-opus-5-5
+  smol: openai-codex/gpt-6.2-sol
+  tiny: deepseek/deepseek-v4-flash
+  vision: anthropic/claude-opus-5-5
+setupVersion: 3
+startup:
+  quiet: true
+statusLine:
+  separator: slash
+  transparent: false
+symbolPreset: nerd
+theme:
+  dark: dark-tokyo-night
+tui:
+  scrollbackRebuild: false
 update:
   auto: true
