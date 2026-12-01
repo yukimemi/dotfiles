@@ -178,6 +178,31 @@ $script:LazyProfilePath = Join-Path $ConfigHome "powershell/LazyProfile.psm1"
 # Preserve the first-prompt module load and per-directory jj/hari setup.
 $global:LastAutoJjPath = ""
 $global:HariCheckedPaths = @{}
+# hari binds its helper directory to ONE real git and refuses to rebind it, so
+# the default directory breaks as soon as `git` resolves to a different
+# executable than the one it was first installed for (this profile puts Git for
+# Windows' cmd\git.exe ahead of Scoop's shim). Key the directory by the resolved
+# git so every git gets its own helper, and give up for the session after the
+# first failure instead of failing again in every repo.
+$global:HariInstallFailed = $false
+function global:Install-HariForRepo {
+  $git = (Get-Command git -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1).Source
+  if (-not $git) { return }
+  $sha = [Security.Cryptography.SHA1]::Create()
+  try {
+    $hash = $sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($git.ToLowerInvariant()))
+  } finally {
+    $sha.Dispose()
+  }
+  $key = ([BitConverter]::ToString($hash) -replace '-', '').Substring(0, 8).ToLowerInvariant()
+  $dir = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) "hari/bin-$key"
+  $out = & hari install --git $git --dir $dir 2>&1
+  if ($LASTEXITCODE -ne 0) {
+    $global:HariInstallFailed = $true
+    Write-Warning "hari install failed in $((Get-Location).Path); not retrying this session: $($out -join ' ')"
+  }
+}
+
 function global:Invoke-PromptPreCommand {
   if ($null -ne $script:LazyProfilePath) {
     $path = $script:LazyProfilePath
@@ -196,13 +221,12 @@ function global:Invoke-PromptPreCommand {
 
     # Auto hari install (jj git push -> native Git pre-push hooks)
     # Checked once per directory per session to avoid spawning jj on every cd.
-    if (-not $global:HariCheckedPaths.ContainsKey($currentPath) -and (Test-Path -LiteralPath ".jj" -PathType Container)) {
+    if (-not $global:HariInstallFailed -and -not $global:HariCheckedPaths.ContainsKey($currentPath) -and (Test-Path -LiteralPath ".jj" -PathType Container)) {
       $global:HariCheckedPaths[$currentPath] = $true
       if (Get-Command hari -CommandType Application -ErrorAction SilentlyContinue) {
         $hariGit = & jj config get git.executable-path 2>$null
         if ($LASTEXITCODE -ne 0 -or "$hariGit" -notmatch 'hari-git') {
-          Write-Host "Installing hari in jj repo..." -ForegroundColor Cyan
-          hari install
+          Install-HariForRepo
         }
       }
     }
