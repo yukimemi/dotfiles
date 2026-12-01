@@ -1,7 +1,7 @@
 # =============================================================================
 # File        : config.toml
 # Author      : yukimemi
-# Last Change : 2026/11/29 22:50:59.
+# Last Change : 2026/12/01 21:38:36.
 # =============================================================================
 
 # rvpm config — https://github.com/yukimemi/rvpm#configuration
@@ -636,6 +636,7 @@ on_map = [{ lhs = "<up>", mode = "n" }, { lhs = "<c-up>", mode = "n" }]
 [[plugins]]
 url = "https://github.com/simeji/winresizer"
 on_cmd = "WinResizerStartFocus"
+on_map = [{ lhs = "<c-e>", mode = "n" }]
 
 [[plugins]]
 url = "https://github.com/tenxsoydev/size-matters.nvim"
@@ -1283,3 +1284,5 @@ on_cmd = ["/^Suda/"]
 [[plugins]]
 url = "https://github.com/yukimemi/engawa.nvim"
 on_cmd = ["Engawa"]
+dev = true
+dst = "~/src/github.com/yukimemi/engawa.nvim"
