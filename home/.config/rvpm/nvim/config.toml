@@ -1,7 +1,7 @@
 # =============================================================================
 # File        : config.toml
 # Author      : yukimemi
-# Last Change : 2026/12/01 21:38:36.
+# Last Change : 2026/12/03 00:15:03.
 # =============================================================================
 
 # rvpm config — https://github.com/yukimemi/rvpm#configuration
@@ -1286,3 +1286,10 @@ url = "https://github.com/yukimemi/engawa.nvim"
 on_cmd = ["Engawa"]
 dev = true
 dst = "~/src/github.com/yukimemi/engawa.nvim"
+
+[[plugins]]
+url = "https://github.com/yukimemi/omp-term.nvim"
+on_cmd = ["/^Omp.*$/"]
+dev = true
+dst = "~/src/github.com/yukimemi/omp-term.nvim"
+setup = { terminal_normal = "<Esc>", interrupt_key = "<C-c>" }
