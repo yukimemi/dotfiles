@@ -134,3 +134,5 @@
 /home/.omp/update/auto-update.log
 /home/.omp/update/install.lock
 /home/.omp/debug/
+/home/.omp/agent/transcripts.db-shm
+/home/.omp/agent/transcripts.db-wal
