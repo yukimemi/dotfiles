@@ -1,7 +1,7 @@
 # =============================================================================
 # File        : config.toml
 # Author      : yukimemi
-# Last Change : 2026/12/03 00:15:03.
+# Last Change : 2026/12/03 00:56:18.
 # =============================================================================
 
 # rvpm config — https://github.com/yukimemi/rvpm#configuration
@@ -1292,4 +1292,4 @@ url = "https://github.com/yukimemi/omp-term.nvim"
 on_cmd = ["/^Omp.*$/"]
 dev = true
 dst = "~/src/github.com/yukimemi/omp-term.nvim"
-setup = { terminal_normal = "<Esc>", interrupt_key = "<C-c>" }
+setup = { terminal_normal = "<Esc>", interrupt_key = "<C-c>", repo_root = "~/src" }
