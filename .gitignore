@@ -52,6 +52,8 @@
 # gh stores its OAuth token here on Linux/macOS / newer Windows installs.
 # config.yml is fine; hosts.yml has the credential.
 /home/.config/gh/hosts.yml
+# OpenClaw backup credentials are machine-local, never tracked here.
+/home/.config/openclaw-backup/
 # shun keeps per-machine runtime state (last update check, command history).
 /home/.config/shun/history.json
 /home/.config/shun/last_update_check
