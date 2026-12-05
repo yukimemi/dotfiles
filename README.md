@@ -440,6 +440,11 @@ trigger it. To install Engawa without starting the chat, type `engawa --version`
 and accept the prompt. On platforms without a release binary, install it
 with `cargo install engawa-chat`.
 
+PowerShell's fuzzy pickers use `kiri` for file selection (`fe`), directory
+history (`j`), directory and repository selection (`jd`, `ghl`, `gsl`),
+and trash (`r`), plus Zeno snippets (`Ctrl+s`). Type `kiri --version`
+to install it on first use.
+
 Windows setup leaves `renri` and `omp-deck` to this first-use installer. It
 uses the same GitHub release installer without prompting for missing
 `todoke` (`EDITOR` and Shun), `shikigami` (Neovim), `shoka` (Magi's

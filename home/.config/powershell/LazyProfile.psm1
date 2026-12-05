@@ -145,7 +145,7 @@ function Invoke-HistoryJump {
     $l = $lines[$i]
     if ($l -and $seen.Add($l)) { $result.Add($l) }
   }
-  $sel = $result | fzf --no-sort --tiebreak=index | Select-Object -First 1
+  $sel = $result | kiri --sort index:asc | Select-Object -First 1
   if ($sel) { $sel | Invoke-TrimSetLocation }
 
   if ($lines.Length -gt $script:CdHistoryCompactThreshold) {
@@ -197,10 +197,10 @@ function Move-ToTrash {
   }
 }
 
-function Remove-Fzf {
+function Remove-Kiri {
   [CmdletBinding(SupportsShouldProcess)]
   param()
-  $target = Get-ChildItem -Force | Select-Object -ExpandProperty FullName | __FILTER | Select-Object -First 1
+  $target = Get-ChildItem -Force | Select-Object -ExpandProperty FullName | kiri | Select-Object -First 1
   if (!$target) {
     return
   }
@@ -222,7 +222,8 @@ function Invoke-TrimSetLocation {
 }
 
 function fe {
-  nvim $(fd -H -t f | __FILTER | Select-Object -First 1)
+  $selected = fd -H -t f | kiri | Select-Object -First 1
+  if ($selected) { nvim $selected }
 }
 function VimDeinUpdate {
   [CmdletBinding(SupportsShouldProcess)]
@@ -422,8 +423,7 @@ function Invoke-ZenoSnippet {
     if ($null -eq $global:ZenoSnippets) { return }
   }
 
-  # Select snippet with fzf (__FILTER)
-  $selected = $global:ZenoSnippets | ForEach-Object { "$($_.keyword)`t$($_.name)`t$($_.snippet)" } | fzf --header "Select Zeno Snippet" --tabstop 10
+  $selected = $global:ZenoSnippets | ForEach-Object { "$($_.keyword)`t$($_.name)`t$($_.snippet)" } | kiri
   if (!$selected) {
     return
   }
@@ -448,54 +448,8 @@ function Get-FileAndHash {
   Get-ChildItem | ForEach-Object { [PSCustomObject]@{ path = $_.Name; hash = (Get-FileHash -Algorithm MD5 $_.FullName).Hash } }
 }
 
-function Select-ChezmoiAdd {
-  Invoke-ChezmoiFuzzy "add" -MultiSelect
-}
-function Select-ChezmoiDiff {
-  Invoke-ChezmoiFuzzy "diff" -MultiSelect
-}
-function Select-ChezmoiMerge {
-  Invoke-ChezmoiFuzzy "merge"
-}
-
-function Invoke-ChezmoiFuzzy {
-  param(
-    [Parameter(Mandatory = $true)][string]$Action,
-    [switch]$MultiSelect
-  )
-  $userHomeLocal = if ($IsWindows) { $env:USERPROFILE } else { $env:HOME }
-  $uHome = $userHomeLocal.Replace("\", "/")
-  $filterArgs = if ($MultiSelect) {
-    @("-m")
-  } else {
-    @()
-  }
-  $nullDev = if ($IsWindows) {
-    "NUL"
-  } else {
-    "/dev/null"
-  }
-
-  $selected = chezmoi status |
-    Out-String -Stream |
-    Where-Object { $_ -match '^[ MAD?]' } |
-    fzf $filterArgs --preview "chezmoi diff $uHome/{2..} 2>$nullDev || bat --color=always $uHome/{2..} 2>$nullDev || cat $uHome/{2..} 2>$nullDev || type $uHome/{2..}" --header "Select files to 'chezmoi $Action'" |
-    ForEach-Object { $_.Substring(3).Trim() }
-
-  if ($selected) {
-    $selected | ForEach-Object { chezmoi $Action "$uHome/$_" }
-  }
-}
-
 # --- Aliases ---
 Remove-Item alias:r, alias:rm, alias:cd, alias:ls, alias:h -ErrorAction SilentlyContinue
-
-# Filter tool setup
-if (Get-Command fzf -ErrorAction SilentlyContinue) {
-  Set-Alias __FILTER fzf
-} elseif (Get-Command tv -ErrorAction SilentlyContinue) {
-  Set-Alias __FILTER tv
-}
 
 # --- PSReadLine & KeyHandlers ---
 if (Get-Module PSReadLine) {
@@ -511,30 +465,24 @@ if (Get-Module PSReadLine) {
     "a"     = "git add"
     "b"     = "cd .."
     "c"     = "Clear-Host"
-    "ca"    = "chezmoi apply -v"
     "cd"    = "Set-LocationWithHistory"
-    "cdiff" = "Select-ChezmoiDiff"
-    "ce"    = "chezmoi edit-config"
-    "cm"    = "Select-ChezmoiMerge"
-    "cs"    = "chezmoi status"
     "cup"   = "Update-CargoTool"
-    "cza"   = "Select-ChezmoiAdd"
     "d"     = "jj diff"
     "e"     = "todoke"
-    "fe"    = "todoke `$(fd -H -t f | __FILTER | Select-Object -First 1)"
+    "fe"    = 'if ($selected = fd -H -t f | kiri | Select-Object -First 1) { todoke $selected }'
     "g"     = "git"
-    "ghl"   = "ghr list | __FILTER | Select-Object -First 1 | Invoke-TrimSetLocation"
-    "gsl"   = "gsr `"${env:USERPROFILE}\src`" | __FILTER | Select-Object -First 1 | Invoke-TrimSetLocation"
+    "ghl"   = "ghr list | kiri | Select-Object -First 1 | Invoke-TrimSetLocation"
+    "gsl"   = "gsr `"${env:USERPROFILE}\src`" | kiri | Select-Object -First 1 | Invoke-TrimSetLocation"
     "h"     = "hitori"
     "j"     = "Invoke-HistoryJump"
-    "jd"    = "Get-ChildItem -Force -Directory -Recurse | Select-Object -ExpandProperty FullName | __FILTER | Select-Object -First 1 | Invoke-TrimSetLocation"
+    "jd"    = "Get-ChildItem -Force -Directory -Recurse | Select-Object -ExpandProperty FullName | kiri | Select-Object -First 1 | Invoke-TrimSetLocation"
     "jp"    = "jj done; jj git push"
     "ju"    = "jj pull; jj up"
     "l"     = "Get-ChildItem"
     "la"    = "Get-ChildItem -Force"
     "ls"    = "Get-ChildItem"
     "o"     = "Start-Process"
-    "r"     = "Remove-Fzf"
+    "r"     = "Remove-Kiri"
     "sk"    = "shoka cd"
     "rm"    = $rmTarget
     "rp"    = "rvpm"
@@ -634,7 +582,7 @@ if (Get-Module PSReadLine) {
 # --- Auto-install yukimemi's Rust tools on command-not-found ---
 # Typing one of these at the prompt when it isn't on PATH offers to download
 # the latest GitHub release binary into ~/.local/bin, then runs the command.
-$script:YukimemiTools = @("yui", "rvpm", "todoke", "shikigami", "shoka", "magi", "kata", "renri", "kagi", "hari", "omp-deck", "mihari", "engawa")
+$script:YukimemiTools = @("yui", "rvpm", "todoke", "shikigami", "shoka", "magi", "kata", "renri", "kagi", "hari", "omp-deck", "mihari", "engawa", "kiri")
 
 . (Join-Path $PSScriptRoot "Install-YukimemiTool.ps1")
 
@@ -692,6 +640,6 @@ function Register-LazyCompletion {
 }
 
 # These tools have no `completion` subcommand.
-Register-LazyCompletion ($script:YukimemiTools | Where-Object { $_ -notin "kagi", "omp-deck", "engawa" })
+Register-LazyCompletion ($script:YukimemiTools | Where-Object { $_ -notin "kagi", "omp-deck", "engawa", "kiri" })
 
 Export-ModuleMember -Function * -Alias *
