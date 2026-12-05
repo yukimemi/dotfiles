@@ -34,10 +34,4 @@ vim.keymap.set("n", "=p", "<Plug>(YankyPutAfterFilter)")
 vim.keymap.set("n", "=P", "<Plug>(YankyPutBeforeFilter)")
 
 -- History picker
-vim.keymap.set({ "n", "x" }, "<leader>p", function()
-  if _G.Snacks and Snacks.picker and Snacks.picker.yanky then
-    Snacks.picker.yanky()
-  else
-    vim.cmd("YankyRingHistory")
-  end
-end, { desc = "Yank History" })
+vim.keymap.set({ "n", "x" }, "<leader>p", "<cmd>YankyRingHistory<cr>", { desc = "Yank History" })

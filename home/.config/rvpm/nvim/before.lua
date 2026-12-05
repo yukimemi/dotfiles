@@ -89,20 +89,10 @@ vim.keymap.set("n", "-", function()
   vim.cmd("normal! zM")
 end, { silent = true })
 
--- Monkeypatch for vim.lsp.util.make_position_params
-local orig_make_position_params = vim.lsp.util.make_position_params
-vim.lsp.util.make_position_params = function(win, encoding)
-  return orig_make_position_params(win, encoding or "utf-16")
-end
-
 -- Disable default plugins
 vim.g.loaded_2html_plugin = 1
 vim.g.loaded_gzip = 1
 vim.g.loaded_man = 1
-vim.g.loaded_matchit = 1
-vim.g.loaded_matchparen = 1
-vim.g.loaded_netrw = 1
-vim.g.loaded_netrwPlugin = 1
 vim.g.loaded_remote_plugins = 1
 vim.g.loaded_shada_plugin = 1
 vim.g.loaded_spellfile_plugin = 1
