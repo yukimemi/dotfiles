@@ -475,7 +475,7 @@ if (Get-Module PSReadLine) {
     "gsl"   = "gsr `"${env:USERPROFILE}\src`" | kiri | Select-Object -First 1 | Invoke-TrimSetLocation"
     "h"     = "hitori"
     "j"     = "Invoke-HistoryJump"
-    "jd"    = "Get-ChildItem -Force -Directory -Recurse | Select-Object -ExpandProperty FullName | kiri | Select-Object -First 1 | Invoke-TrimSetLocation"
+    "jd"    = "kiri files --dirs --hidden | Invoke-TrimSetLocation"
     "jp"    = "jj done; jj git push"
     "ju"    = "jj pull; jj up"
     "l"     = "Get-ChildItem"
