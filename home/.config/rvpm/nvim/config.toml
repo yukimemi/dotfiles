@@ -1,7 +1,7 @@
 # =============================================================================
 # File        : config.toml
 # Author      : yukimemi
-# Last Change : 2026/12/03 00:56:18.
+# Last Change : 2026/12/06 23:34:07.
 # =============================================================================
 
 # rvpm config — https://github.com/yukimemi/rvpm#configuration
@@ -90,7 +90,7 @@ url = "https://github.com/yukimemi/omp-term.nvim"
 on_cmd = ["/^Omp.*$/"]
 dev = true
 dst = "~/src/github.com/yukimemi/omp-term.nvim"
-setup = { terminal_normal = "<Esc>", interrupt_key = "<C-c>", repo_root = ["~/src", "~/dotfiles"], opener = "enew" }
+setup = { terminal_normal = "<Esc>", interrupt_key = "<C-c>", repo_root = ["~/src", "~/dotfiles"], opener = "enew", persistent = true }
 
 # ── completion ──────────────────────────────────
 [[plugins]]
@@ -130,14 +130,10 @@ on_map = [
   { lhs = "P", mode = ["n", "x"] },
   { lhs = "gp", mode = ["n", "x"] },
   { lhs = "gP", mode = ["n", "x"] },
-  { lhs = "<c-p>", mode = "n" },
   { lhs = "<c-n>", mode = "n" },
   { lhs = "iy", mode = ["o", "x"] },
   { lhs = "<leader>p", mode = ["n", "x"], desc = "Yank History" },
 ]
-
-[[plugins]]
-url = "https://github.com/folke/flash.nvim"
 
 # ── files and changes ───────────────────────────
 [[plugins]]
@@ -195,3 +191,6 @@ lazy = true
 [[plugins]]
 url = "https://github.com/yukimemi/noren.nvim"
 on_cmd = "/^Noren.*$/"
+on_map = [{ lhs = "<F12>", mode = ["n", "t"], desc = "Toggle Noren" }]
+dev = true
+dst = "~/src/github.com/yukimemi/noren.nvim"

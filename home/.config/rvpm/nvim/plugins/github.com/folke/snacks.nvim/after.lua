@@ -48,7 +48,7 @@ require("snacks").setup({
   },
   picker = {
     enabled = true,
-    ui_select = true,
+    ui_select = false,
     sources = {
       grep = {
         hidden = true,

@@ -75,23 +75,23 @@ hotkey_mode = "activate"
 #
 # NOTE: on Windows the window belongs to WindowsTerminal.exe while "wt" is only a
 # launcher, so `window_app` tells activate/toggle which process to match.
-[[apps]]
-name = "Windows Terminal"
-path = "wt"
-window_app = "WindowsTerminal"
-window_title_exclude = "Yazi"
-hotkey = '{% if os == "windows" %}F12{% endif %}'
-hotkey_mode = "toggle"
+# [[apps]]
+# name = "Windows Terminal"
+# path = "wt"
+# window_app = "WindowsTerminal"
+# window_title_exclude = "Yazi"
+# hotkey = '{% if os == "windows" %}F12{% endif %}'
+# hotkey_mode = "toggle"
 
 # macOS: `name` must be the exact .app bundle name for the AppleScript-based
 # activate/toggle match (see README "Per-app global hotkeys" macOS row).
-[[apps]]
-name = "WezTerm"
-path = "wezterm-gui"
-window_app = "WezTerm"
-window_title_exclude = "yazi"
-hotkey = '{% if os == "macos" %}F12{% endif %}'
-hotkey_mode = "toggle"
+# [[apps]]
+# name = "WezTerm"
+# path = "wezterm-gui"
+# window_app = "WezTerm"
+# window_title_exclude = "yazi"
+# hotkey = '{% if os == "macos" %}F12{% endif %}'
+# hotkey_mode = "toggle"
 
 # Linux (niri): F12 toggles Alacritty — focuses it, and focus returns to the previous window if
 # it already has focus. `window_app` is matched against the niri app_id ("Alacritty").
