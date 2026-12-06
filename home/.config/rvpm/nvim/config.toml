@@ -191,3 +191,7 @@ lazy = true
 [[plugins]]
 url = "https://github.com/cocopon/iceberg.vim"
 lazy = true
+
+[[plugins]]
+url = "https://github.com/yukimemi/noren.nvim"
+on_cmd = "/^Noren.*$/"

@@ -111,7 +111,7 @@ enabled = true
 fast = 20
 slow = 50
 trend_threshold_pct = 1.5 # ← autotune が上書きする
-threshold_vol_mult = 0.0
+threshold_vol_mult = 1.5
 trend_exit_pct = 0.25 # ヒステリシス(#167)。境界張り付き時の whipsaw 防止
 downtrend_flatten = true    # 自分自身が confirmed downtrend の間 grid/DCA を現金退避
 downtrend_reclaim_pct = 3.0 # 安値からの戻り% で再エントリー
@@ -181,7 +181,7 @@ vol_k = 2.0
 
 [[sleeve]]
 strategy = "dca"
-alloc = 1.0
+alloc = 0.0
 label = "dca"
 regime = "any"
 account = "main"
@@ -196,7 +196,7 @@ rsi_buy = 35.0
 
 [[sleeve]]
 strategy = "trend"
-alloc = 0.0
+alloc = 1.0
 label = "trend"
 regime = "trend"
 account = "main"
@@ -204,8 +204,8 @@ account = "main"
 [sleeve.trend]
 fast = 12
 slow = 34
-atr_period = 14
-atr_mult = 3.0
+atr_period = 10
+atr_mult = 2.0
 order_quote = 20000.0
 target_vol_pct = 1.0
 short_enabled = false
