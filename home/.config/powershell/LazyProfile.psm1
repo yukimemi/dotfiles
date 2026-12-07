@@ -534,26 +534,32 @@ if (Get-Module PSReadLine) {
     }
   }
 
-  Set-PSReadLineKeyHandler -Key Spacebar -ViMode Insert -ScriptBlock {
+  # noren.nvim switches PSReadLine to Emacs mode ($env:NOREN); Insert-mode bindings
+  # then apply to Emacs mode, and Vi Command-mode bindings are skipped.
+  $viInsert = if ($env:NOREN) { @{} } else { @{ ViMode = 'Insert' } }
+
+  Set-PSReadLineKeyHandler -Key Spacebar @viInsert -ScriptBlock {
     . $expandAbbrLogic
     [Microsoft.PowerShell.PSConsoleReadLine]::Insert(' ')
   }.GetNewClosure()
 
-  Set-PSReadLineKeyHandler -Key Enter -ViMode Insert -ScriptBlock {
+  Set-PSReadLineKeyHandler -Key Enter @viInsert -ScriptBlock {
     . $expandAbbrLogic
     [Microsoft.PowerShell.PSConsoleReadLine]::AcceptLine()
   }.GetNewClosure()
 
-  Set-PSReadLineKeyHandler -Chord o -ViMode Command -ScriptBlock { [Microsoft.PowerShell.PSConsoleReadLine]::InsertLineBelow($null, $null); [Microsoft.PowerShell.PSConsoleReadLine]::ViInsertMode($null, $null) }
-  Set-PSReadLineKeyHandler -Chord O -ViMode Command -ScriptBlock { [Microsoft.PowerShell.PSConsoleReadLine]::InsertLineAbove($null, $null); [Microsoft.PowerShell.PSConsoleReadLine]::ViInsertMode($null, $null) }
+  if (-not $env:NOREN) {
+    Set-PSReadLineKeyHandler -Chord o -ViMode Command -ScriptBlock { [Microsoft.PowerShell.PSConsoleReadLine]::InsertLineBelow($null, $null); [Microsoft.PowerShell.PSConsoleReadLine]::ViInsertMode($null, $null) }
+    Set-PSReadLineKeyHandler -Chord O -ViMode Command -ScriptBlock { [Microsoft.PowerShell.PSConsoleReadLine]::InsertLineAbove($null, $null); [Microsoft.PowerShell.PSConsoleReadLine]::ViInsertMode($null, $null) }
 
-  Set-PSReadLineKeyHandler -Chord "C" -ViMode Command -ScriptBlock {
-    [Microsoft.PowerShell.PSConsoleReadLine]::KillLine($null, $null)
-    [Microsoft.PowerShell.PSConsoleReadLine]::ViInsertMode($null, $null)
-  }
+    Set-PSReadLineKeyHandler -Chord "C" -ViMode Command -ScriptBlock {
+      [Microsoft.PowerShell.PSConsoleReadLine]::KillLine($null, $null)
+      [Microsoft.PowerShell.PSConsoleReadLine]::ViInsertMode($null, $null)
+    }
 
-  if ($env:NVIM) {
-    Set-PSReadLineKeyHandler -Chord Escape -ViMode Command -ScriptBlock { & nvim --server $env:NVIM --remote-send "<C-\><C-n>" }
+    if ($env:NVIM) {
+      Set-PSReadLineKeyHandler -Chord Escape -ViMode Command -ScriptBlock { & nvim --server $env:NVIM --remote-send "<C-\><C-n>" }
+    }
   }
 
   Set-PSReadLineKeyHandler -Chord Ctrl+Shift+G -ScriptBlock {
@@ -561,22 +567,24 @@ if (Get-Module PSReadLine) {
     Set-PSReadLineOption -PredictionViewStyle $(if ($current -eq 'InlineView') { 'ListView' } else { 'InlineView' })
   }
 
-  Set-PSReadLineKeyHandler -Chord Ctrl+s -ViMode Insert -ScriptBlock { Invoke-ZenoSnippet }.GetNewClosure()
+  Set-PSReadLineKeyHandler -Chord Ctrl+s @viInsert -ScriptBlock { Invoke-ZenoSnippet }.GetNewClosure()
 
-  Set-PSReadLineKeyHandler -Chord Ctrl+f -Function AcceptNextSuggestionWord -ViMode Insert
-  Set-PSReadLineKeyHandler -Chord Ctrl+e -Function AcceptSuggestion -ViMode Insert
-  Set-PSReadLineKeyHandler -Chord Shift+Spacebar -Function PossibleCompletions -ViMode Insert
+  Set-PSReadLineKeyHandler -Chord Ctrl+f -Function AcceptNextSuggestionWord @viInsert
+  Set-PSReadLineKeyHandler -Chord Ctrl+e -Function AcceptSuggestion @viInsert
+  Set-PSReadLineKeyHandler -Chord Shift+Spacebar -Function PossibleCompletions @viInsert
 
-  # Emacs bindings
-  Set-PSReadLineKeyHandler -Chord "Ctrl+a" -Function BeginningOfLine -ViMode Insert
-  Set-PSReadLineKeyHandler -Chord "Ctrl+b" -Function BackwardChar -ViMode Insert
-  Set-PSReadLineKeyHandler -Chord "Ctrl+d" -Function DeleteChar -ViMode Insert
-  # Set-PSReadLineKeyHandler -Chord "Ctrl+h" -Function BackwardDeleteChar -ViMode Insert
-  # Set-PSReadLineKeyHandler -Chord "Ctrl+l" -Function ClearScreen -ViMode Insert
-  Set-PSReadLineKeyHandler -Chord "Ctrl+n" -Function HistorySearchForward -ViMode Insert
-  Set-PSReadLineKeyHandler -Chord "Ctrl+p" -Function HistorySearchBackward -ViMode Insert
-  Set-PSReadLineKeyHandler -Chord "Ctrl+u" -Function BackwardDeleteLine -ViMode Insert
-  Set-PSReadLineKeyHandler -Chord "Ctrl+w" -Function BackwardDeleteWord -ViMode Insert
+  # Emacs bindings in Vi Insert mode (Emacs mode has them already)
+  if (-not $env:NOREN) {
+    Set-PSReadLineKeyHandler -Chord "Ctrl+a" -Function BeginningOfLine -ViMode Insert
+    Set-PSReadLineKeyHandler -Chord "Ctrl+b" -Function BackwardChar -ViMode Insert
+    Set-PSReadLineKeyHandler -Chord "Ctrl+d" -Function DeleteChar -ViMode Insert
+    # Set-PSReadLineKeyHandler -Chord "Ctrl+h" -Function BackwardDeleteChar -ViMode Insert
+    # Set-PSReadLineKeyHandler -Chord "Ctrl+l" -Function ClearScreen -ViMode Insert
+    Set-PSReadLineKeyHandler -Chord "Ctrl+n" -Function HistorySearchForward -ViMode Insert
+    Set-PSReadLineKeyHandler -Chord "Ctrl+p" -Function HistorySearchBackward -ViMode Insert
+    Set-PSReadLineKeyHandler -Chord "Ctrl+u" -Function BackwardDeleteLine -ViMode Insert
+    Set-PSReadLineKeyHandler -Chord "Ctrl+w" -Function BackwardDeleteWord -ViMode Insert
+  }
 }
 
 # --- Auto-install yukimemi's Rust tools on command-not-found ---

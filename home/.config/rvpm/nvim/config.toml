@@ -1,14 +1,12 @@
 # =============================================================================
 # File        : config.toml
 # Author      : yukimemi
-# Last Change : 2026/12/03 00:56:18.
+# Last Change : 2026/12/06 23:34:07.
 # =============================================================================
 
 # rvpm config — https://github.com/yukimemi/rvpm#configuration
 
 [vars]
-denops = false
-
 # on_event categories — reused across many plugins, see Tera template docs
 # https://github.com/yukimemi/rvpm#configuration (Tera templates section)
 on_ev_idle = '["CursorHold", "CursorHoldI"]'
@@ -44,79 +42,18 @@ header_background = "#1A1B26"
 url = "https://github.com/yukimemi/rvpm.nvim"
 
 [[plugins]]
-url = "https://github.com/nvim-lua/plenary.nvim"
-lazy = true
+url = "https://github.com/yukimemi/kiri.nvim"
+dev = true
+dst = "~/src/github.com/yukimemi/kiri.nvim"
 
-[[plugins]]
-url = "https://github.com/MunifTanjim/nui.nvim"
-lazy = true
-
-[[plugins]]
-on_event = {{ vars.on_ev_buf_open }}
-url = "https://github.com/hrsh7th/nvim-dansa"
-
-[[plugins]]
-url = "https://github.com/manuuurino/autoread.nvim"
-on_cmd = ["Autoread"]
-
-[[plugins]]
-url = "https://github.com/juliuswaldmann/here.nvim"
-on_cmd = ["/^.*Here$/"]
-
-[[plugins]]
-url = "https://github.com/thinca/vim-ambicmd"
-on_event = ["CmdlineEnter", "CmdwinEnter"]
-
-[[plugins]]
-url = "https://github.com/yukimemi/hitori.vim"
-depends = ["denops.vim"]
-when = "{{ vars.denops }}"
-
-[[plugins]]
-url = "https://github.com/kana/vim-repeat"
-
-[[plugins]]
-url = "https://github.com/dstein64/vim-startuptime"
-on_cmd = "StartupTime"
-
-[[plugins]]
-url = "https://github.com/vim-denops/denops.vim"
-when = "{{ vars.denops }}"
-
-# ── session ─────────────────────────────────────
-[[plugins]]
-url = "https://github.com/rmagatti/auto-session"
-when = "false"
-
-[[plugins]]
-url = "https://github.com/yukimemi/chronicle.vim"
-when = "{{ vars.denops }}"
-depends = ["denops.vim"]
-
-# Local dev plugin: dev = true skips sync/update and loads from dst directly.
 [[plugins]]
 url = "https://github.com/yukimemi/chronicle.nvim"
 on_event = ["BufReadPre", "BufNewFile", "BufWritePost"]
 on_cmd = ["/^Chronicle.*$/"]
-
-[[plugins]]
-url = "https://github.com/yukimemi/snacks-source-chronicle"
-depends = ["snacks.nvim", "chronicle.nvim"]
 on_map = [
   { lhs = "mr", mode = "n", desc = "Chronicle Read" },
   { lhs = "mw", mode = "n", desc = "Chronicle Write" },
 ]
-
-[[plugins]]
-url = "https://github.com/yukimemi/asyncsearcher.vim"
-when = "{{ vars.denops }}"
-depends = ["denops.vim"]
-on_cmd = ["AsyncSearch"]
-
-[[plugins]]
-url = "https://github.com/yukimemi/silentsaver.vim"
-depends = ["denops.vim"]
-when = "{{ vars.denops }}"
 
 [[plugins]]
 on_event = {{ vars.on_ev_buf_open }}
@@ -125,120 +62,12 @@ on_cmd = ["/^SilentSaver.*$/"]
 
 [[plugins]]
 on_event = {{ vars.on_ev_buf_open }}
-url = "https://github.com/yukimemi/autoreplacer.vim"
-depends = ["denops.vim"]
-when = "{{ vars.denops }}"
-
-[[plugins]]
-on_event = {{ vars.on_ev_buf_open }}
 url = "https://github.com/yukimemi/autoreplacer.nvim"
 on_cmd = ["/^AutoReplacer.*$/"]
 
 [[plugins]]
-url = "https://github.com/yukimemi/ahdr.vim"
-when = "{{ vars.denops }}"
-depends = ["denops.vim"]
-on_cmd = ["DenopsAhdr"]
-
-[[plugins]]
 url = "https://github.com/yukimemi/ahdr.nvim"
 on_cmd = ["/^Ahdr.*$/"]
-
-[[plugins]]
-on_event = {{ vars.on_ev_buf_open }}
-url = "https://github.com/uga-rosa/ccc.nvim"
-when = "{{ vars.denops }}"
-on_cmd = ["/^Ccc/"]
-lazy = false
-
-# ── snacks ──────────────────────────────────────
-
-[[plugins]]
-url = "https://github.com/folke/snacks.nvim"
-
-# ── ui ──────────────────────────────────────────
-
-[[plugins]]
-on_event = {{ vars.on_ev_idle }}
-url = "https://github.com/lambdalisue/vim-seethrough"
-
-[[plugins]]
-on_event = {{ vars.on_ev_idle }}
-url = "https://github.com/andymass/vim-matchup"
-
-[[plugins]]
-on_event = {{ vars.on_ev_idle }}
-url = "https://github.com/mopp/smartnumber.vim"
-
-[[plugins]]
-on_event = {{ vars.on_ev_idle }}
-
-url = "https://github.com/xiyaowong/virtcolumn.nvim"
-[[plugins]]
-on_event = {{ vars.on_ev_idle }}
-
-url = "https://github.com/RRethy/vim-illuminate"
-[[plugins]]
-on_event = {{ vars.on_ev_idle }}
-
-url = "https://github.com/unblevable/quick-scope"
-[[plugins]]
-on_event = {{ vars.on_ev_idle }}
-
-url = "https://github.com/ntpeters/vim-better-whitespace"
-[[plugins]]
-on_event = {{ vars.on_ev_idle }}
-
-url = "https://github.com/LumaKernel/nvim-visual-eof.lua"
-[[plugins]]
-on_event = {{ vars.on_ev_idle }}
-
-url = "https://github.com/DanilaMihailov/beacon.nvim"
-[[plugins]]
-on_event = {{ vars.on_ev_idle }}
-
-url = "https://github.com/gen740/SmoothCursor.nvim"
-[[plugins]]
-on_event = {{ vars.on_ev_idle }}
-
-url = "https://github.com/itchyny/vim-highlighturl"
-[[plugins]]
-on_event = {{ vars.on_ev_idle }}
-
-url = "https://github.com/chrisgrieser/nvim-origami"
-[[plugins]]
-url = "https://github.com/folke/noice.nvim"
-when = "false"
-on_event = "VimEnter"
-depends = ["nui.nvim"]
-
-[[plugins]]
-on_event = {{ vars.on_ev_idle }}
-
-url = "https://github.com/folke/which-key.nvim"
-[[plugins]]
-on_event = {{ vars.on_ev_idle }}
-
-url = "https://github.com/y3owk1n/undo-glow.nvim"
-[[plugins]]
-url = "https://github.com/folke/twilight.nvim"
-on_cmd = ["/^Twilight/"]
-
-[[plugins]]
-url = "https://github.com/folke/zen-mode.nvim"
-on_cmd = ["ZenMode"]
-
-[[plugins]]
-on_event = {{ vars.on_ev_idle }}
-
-url = "https://github.com/karb94/neoscroll.nvim"
-[[plugins]]
-on_event = {{ vars.on_ev_idle }}
-
-url = "https://github.com/Bekaboo/dropbar.nvim"
-[[plugins]]
-url = "https://github.com/Amansingh-afk/milli.nvim"
-when = "false"
 
 [[plugins]]
 on_event = {{ vars.on_ev_idle }}
@@ -246,1040 +75,9 @@ url = "https://github.com/yukimemi/autocursor.nvim"
 on_cmd = ["/^EnableAutoCursor/", "/^DisableAutoCursor/"]
 setup = {}
 
-# ── statusline ──────────────────────────────────
-
-[[plugins]]
-on_event = {{ vars.on_ev_idle }}
-url = "https://github.com/nvim-lualine/lualine.nvim"
-
-# ── lsp ───────────────────────────────────────────
-[[plugins]]
-on_event = {{ vars.on_ev_buf_open }}
-
-url = "https://github.com/neovim/nvim-lspconfig"
-depends = ["blink.cmp"]
-[[plugins]]
-url = "https://github.com/mason-org/mason.nvim"
-on_cmd = "Mason"
-
-[[plugins]]
-url = "https://github.com/mason-org/mason-lspconfig.nvim"
-depends = ["mason.nvim", "nvim-lspconfig"]
-on_source = ["nvim-lspconfig"]
-
-[[plugins]]
-on_event = {{ vars.on_ev_buf_open }}
-
-url = "https://github.com/stevearc/conform.nvim"
-[[plugins]]
-url = "https://github.com/lewis6991/hover.nvim"
-on_map = [
-  { lhs = "K", desc = "hover.nvim (open)" },
-  { lhs = "gK", desc = "hover.nvim (enter)" },
-  { lhs = "<C-p>", desc = "hover.nvim (previous source)" },
-  { lhs = "<C-n>", desc = "hover.nvim (next source)" },
-]
-
-[[plugins]]
-on_event = {{ vars.on_ev_buf_open }}
-
-url = "https://github.com/mfussenegger/nvim-lint"
-[[plugins]]
-url = "https://github.com/nvimdev/lspsaga.nvim"
-when = "false"
-depends = ["nvim-lspconfig"]
-on_cmd = ["/^Lspsaga/"]
-on_map = [
-  { lhs = "<space>k", mode = "n", desc = "Lspsaga hover_doc" },
-  { lhs = "<space>ca", mode = [
-    "n",
-    "x",
-  ], desc = "Lspsaga code_action" },
-  { lhs = "<space>rn", mode = "n", desc = "Lspsaga rename" },
-  { lhs = "<space>o", mode = "n", desc = "Lspsaga outline" },
-  { lhs = "<space>dl", mode = "n", desc = "Lspsaga line diagnostics" },
-  { lhs = "<space>dc", mode = "n", desc = "Lspsaga cursor diagnostics" },
-  { lhs = "<space>db", mode = "n", desc = "Lspsaga buf diagnostics" },
-  { lhs = "]d", mode = "n", desc = "Lspsaga diagnostic next" },
-  { lhs = "[d", mode = "n", desc = "Lspsaga diagnostic prev" },
-]
-
-[[plugins]]
-url = "https://github.com/stevearc/aerial.nvim"
-on_cmd = ["AerialToggle"]
-on_map = [{ lhs = "<space>a", desc = "AerialToggle" }]
-
-[[plugins]]
-url = "https://github.com/j-hui/fidget.nvim"
-
-[[plugins]]
-url = "https://github.com/folke/trouble.nvim"
-on_cmd = ["Trouble"]
-on_map = [
-  { lhs = "<leader>xx", desc = "Diagnostics (Trouble)" },
-  { lhs = "<leader>xX", desc = "Buffer Diagnostics (Trouble)" },
-  { lhs = "<leader>cs", desc = "Symbols (Trouble)" },
-  { lhs = "<leader>cl", desc = "LSP (Trouble)" },
-  { lhs = "<leader>xL", desc = "Location List (Trouble)" },
-  { lhs = "<leader>xQ", desc = "Quickfix List (Trouble)" },
-]
-
-[[plugins]]
-url = "https://github.com/rachartier/tiny-inline-diagnostic.nvim"
-when = "false"
-on_cmd = ["TinyInlineDiag"]
-
-[[plugins]]
-url = "https://github.com/takeshid/whyis.nvim"
-when = "false"
-on_cmd = ["WhyisOpen"]
-on_map = [
-  { lhs = "<leader>wf", desc = "Whyis (float)" },
-  { lhs = "<leader>wl", desc = "Whyis (right)" },
-]
-on_source = ["hover.nvim"]
-
-# ── completion ──────────────────────────────────
-
-[[plugins]]
-url = "https://github.com/saghen/blink.lib"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/saghen/blink.cmp"
-on_event = "InsertEnter"
-depends = ["blink.lib", "blink-ripgrep.nvim", "blink.compat"]
-build = "cargo build --release"
-rev = "v1"
-
-[[plugins]]
-url = "https://github.com/mikavilpas/blink-ripgrep.nvim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/saghen/blink.compat"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/rafamadriz/friendly-snippets"
-when = "false"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/L3MON4D3/LuaSnip"
-when = "false"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/uga-rosa/denippet.vim"
-when = "{{ vars.denops }}"
-depends = ["denops.vim"]
-on_map = [{ lhs = '/^<Plug>\(denippet-/', mode = ["i", "s"] }]
-
-# ── edit ────────────────────────────────────────
-
-[[plugins]]
-url = "https://github.com/monaqa/dial.nvim"
-on_map = [
-  { lhs = "<c-a>", mode = "n" },
-  { lhs = "<c-x>", mode = "n" },
-  { lhs = "g<c-a>", mode = "n" },
-  { lhs = "g<c-x>", mode = "n" },
-]
-
-[[plugins]]
-url = "https://github.com/hrsh7th/nvim-insx"
-on_event = ["InsertEnter"]
-
-[[plugins]]
-url = "https://github.com/Shougo/context_filetype.vim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/uga-rosa/contextment.vim"
-depends = ["context_filetype.vim"]
-on_map = [{ lhs = "gcc", mode = "n" }, { lhs = "gcc", mode = "x" }]
-
-[[plugins]]
-url = "https://github.com/gbprod/yanky.nvim"
-on_cmd = ["YankyRingHistory", "YankyClearHistory"]
-on_map = [
-  { lhs = "y", mode = [
-    "n",
-    "x",
-  ] },
-  { lhs = "p", mode = [
-    "n",
-    "x",
-  ] },
-  { lhs = "P", mode = [
-    "n",
-    "x",
-  ] },
-  { lhs = "gp", mode = [
-    "n",
-    "x",
-  ] },
-  { lhs = "gP", mode = [
-    "n",
-    "x",
-  ] },
-  { lhs = "<c-p>", mode = "n" },
-  { lhs = "<c-n>", mode = "n" },
-  { lhs = "iy", mode = [
-    "o",
-    "x",
-  ] },
-  { lhs = "<leader>p", mode = [
-    "n",
-    "x",
-  ], desc = "Yank History" },
-]
-
-[[plugins]]
-url = "https://github.com/junegunn/vim-easy-align"
-on_map = [{ lhs = "<enter>", mode = "v" }]
-
-# ── operator ────────────────────────────────────
-
-[[plugins]]
-url = "https://github.com/kana/vim-operator-user"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/machakann/vim-sandwich"
-depends = ["vim-operator-user"]
-on_map = [
-  { lhs = "sa", mode = [
-    "n",
-    "x",
-    "o",
-  ] },
-  { lhs = "sd", mode = "n" },
-  { lhs = "sr", mode = "n" },
-]
-
-[[plugins]]
-url = "https://github.com/kana/vim-operator-replace"
-depends = ["vim-operator-user"]
-on_map = [{ lhs = "_", mode = ["n", "x"] }]
-
-# ── textobj ─────────────────────────────────────
-
-[[plugins]]
-url = "https://github.com/kana/vim-textobj-user"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/kana/vim-textobj-entire"
-depends = ["vim-textobj-user"]
-on_map = [{ lhs = "ae", mode = ["x", "o"] }, { lhs = "ie", mode = ["x", "o"] }]
-
-[[plugins]]
-url = "https://github.com/kana/vim-textobj-indent"
-depends = ["vim-textobj-user"]
-on_map = [{ lhs = "ai", mode = ["x", "o"] }, { lhs = "ii", mode = ["x", "o"] }]
-
-[[plugins]]
-url = "https://github.com/kana/vim-textobj-line"
-depends = ["vim-textobj-user"]
-on_map = [{ lhs = "al", mode = ["x", "o"] }, { lhs = "il", mode = ["x", "o"] }]
-
-[[plugins]]
-url = "https://github.com/gilligan/textobj-lastpaste"
-depends = ["vim-textobj-user"]
-on_map = [{ lhs = "ay", mode = ["x", "o"] }, { lhs = "iy", mode = ["x", "o"] }]
-
-[[plugins]]
-url = "https://github.com/machakann/vim-swap"
-on_map = [
-  { lhs = "g<", mode = [
-    "n",
-    "x",
-  ] },
-  { lhs = "g>", mode = [
-    "n",
-    "x",
-  ] },
-  { lhs = "gs", mode = [
-    "n",
-    "x",
-  ] },
-]
-
-[[plugins]]
-url = "https://github.com/machakann/vim-textobj-functioncall"
-when = "false"
-on_map = [{ lhs = "af", mode = ["x", "o"] }, { lhs = "if", mode = ["x", "o"] }]
-
-[[plugins]]
-url = "https://github.com/yuki-yano/vim-textobj-generics"
-when = "false"
-depends = ["vim-textobj-functioncall"]
-on_map = [{ lhs = "a<", mode = ["x", "o"] }, { lhs = "i<", mode = ["x", "o"] }]
-
-[[plugins]]
-url = "https://github.com/terryma/vim-expand-region"
-on_map = [{ lhs = "+", mode = "x" }, { lhs = "-", mode = "x" }]
-
-# ── motion ──────────────────────────────────────
-
-[[plugins]]
-url = "https://github.com/haya14busa/vim-edgemotion"
-on_map = [{ lhs = "sj", mode = ["n", "x"] }, { lhs = "sk", mode = ["n", "x"] }]
-
-[[plugins]]
-url = "https://github.com/folke/flash.nvim"
-
-[[plugins]]
-url = "https://github.com/yuki-yano/zero.nvim"
-
-[[plugins]]
-url = "https://github.com/Bakudankun/BackAndForward.vim"
-on_cmd = ["Back", "Forward"]
-on_map = [
-  "<A-Left>",
-  "<A-Right>",
-  { lhs = "/^<Plug>\\(backandforward-/", mode = [
-    "n",
-  ] },
-]
-
-[[plugins]]
-url = "https://github.com/m4xshen/hardtime.nvim"
-on_cmd = ["Hardtime"]
-
-# ── search ──────────────────────────────────────
-
-[[plugins]]
-on_event = {{ vars.on_ev_idle }}
-
-url = "https://github.com/haya14busa/vim-asterisk"
-[[plugins]]
-on_event = {{ vars.on_ev_idle }}
-
-url = "https://github.com/lambdalisue/vim-kensaku"
-[[plugins]]
-on_event = {{ vars.on_ev_idle }}
-
-url = "https://github.com/kevinhwang91/nvim-hlslens"
-depends = ["vim-asterisk"]
-[[plugins]]
-url = "https://github.com/MagicDuck/grug-far.nvim"
-on_cmd = ["/^GrugFar/"]
-
-# ── git ─────────────────────────────────────────
-
-[[plugins]]
-on_event = {{ vars.on_ev_idle }}
-
-url = "https://github.com/lewis6991/gitsigns.nvim"
-[[plugins]]
-on_event = {{ vars.on_ev_buf_open }}
-
-url = "https://github.com/sindrets/diffview.nvim"
-[[plugins]]
-url = "https://github.com/lambdalisue/vim-askpass"
-when = "{{ vars.denops }}"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/lambdalisue/vim-guise"
-when = "{{ vars.denops }}"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/lambdalisue/vim-gin"
-when = "{{ vars.denops }}"
-
-[[plugins]]
-url = "https://github.com/rhysd/committia.vim"
-on_path = ["COMMIT_EDITMSG", "MERGE_MSG", "TAG_EDITMSG", "NOTES_EDITMSG"]
-
-[[plugins]]
-url = "https://github.com/dallagi/git-timemachine.nvim"
-on_cmd = "GitTimeMachine"
-
-[[plugins]]
-url = "https://github.com/NeogitOrg/neogit"
-depends = ["plenary.nvim", "diffview.nvim", "snacks.nvim"]
-on_cmd = ["Neogit"]
-on_map = [{ lhs = "<leader>gg", desc = "Open Neogit UI" }]
-when = "false"
-
-[[plugins]]
-url = "https://github.com/NicholasZolton/neojj"
-depends = ["plenary.nvim", "diffview.nvim", "snacks.nvim"]
-on_cmd = ["Neojj"]
-on_map = [{ lhs = "<leader>gg", desc = "Open Neojj UI" }]
-when = "false"
-
 [[plugins]]
 url = "https://github.com/yukimemi/shikigami.nvim"
 on_cmd = ["Shikigami"]
-
-# ── terminal ────────────────────────────────────
-
-[[plugins]]
-url = "https://github.com/akinsho/toggleterm.nvim"
-
-# ── filer ───────────────────────────────────────
-
-[[plugins]]
-url = "https://github.com/mikavilpas/yazi.nvim"
-depends = ["plenary.nvim"]
-on_cmd = "Yazi"
-on_map = [{ lhs = "<up>", mode = "n" }, { lhs = "<c-up>", mode = "n" }]
-
-# ── window ──────────────────────────────────────
-
-[[plugins]]
-url = "https://github.com/simeji/winresizer"
-on_cmd = "WinResizerStartFocus"
-on_map = [{ lhs = "<c-e>", mode = "n" }]
-
-[[plugins]]
-url = "https://github.com/tenxsoydev/size-matters.nvim"
-on_cmd = "FontReset"
-on_map = [{ lhs = "+", mode = "n" }, { lhs = "<c-_>", mode = "n" }]
-
-[[plugins]]
-url = "https://github.com/4513ECHO/vim-snipewin"
-on_map = [{ lhs = "sw", mode = "n" }]
-
-[[plugins]]
-url = "https://github.com/nvim-zh/colorful-winsep.nvim"
-on_event = ["WinNew", "WinEnter"]
-
-# ── quickfix ────────────────────────────────────
-
-[[plugins]]
-url = "https://github.com/kevinhwang91/nvim-bqf"
-
-[[plugins]]
-url = "https://github.com/mei28/qfc.nvim"
-
-[[plugins]]
-url = "https://github.com/itchyny/vim-qfedit"
-
-# ── ai ──────────────────────────────────────────
-
-[[plugins]]
-url = "https://github.com/lambdalisue/nvim-aibo"
-when = "{{ vars.denops }}"
-on_map = [
-  { lhs = "<space>b", mode = "n", desc = "Aibo gemini" },
-  { lhs = "<space>B", mode = "n", desc = "Aibo gemini focus" },
-]
-
-[[plugins]]
-url = "https://github.com/yukimemi/futago.vim"
-when = "{{ vars.denops }}"
-lazy = false
-on_map = ["mf"]
-on_cmd = ["FutagoGitCommit", "FutagoJjCommit", "FutagoHistory"]
-
-[[plugins]]
-url = "https://github.com/folke/sidekick.nvim"
-on_cmd = ["Sidekick"]
-
-# ── notes ───────────────────────────────────────
-
-[[plugins]]
-url = "https://github.com/glidenote/memolist.vim"
-on_cmd = ["/^Memo/"]
-on_map = [
-  { lhs = "<leader>mn", desc = "Memo: New" },
-  { lhs = "<leader>ml", desc = "Memo: List" },
-  { lhs = "<leader>mg", desc = "Memo: Grep" },
-]
-
-[[plugins]]
-url = "https://github.com/epwalsh/obsidian.nvim"
-depends = ["plenary.nvim", "blink.compat"]
-on_ft = ["markdown"]
-build_lua = """
-function()
-  local path = vim.fn.expand("~/obsidian")
-  if vim.fn.isdirectory(path) == 0 then
-    vim.fn.system({ "git", "clone", "https://github.com/yukimemi/obsidian-vault.git", path })
-  end
-end
-"""
-
-[[plugins]]
-url = "https://github.com/nvim-neorg/neorg"
-on_cmd = ["/^Neorg/"]
-
-[[plugins]]
-url = "https://github.com/arnarg/todotxt.nvim"
-
-# ── markdown ────────────────────────────────────
-
-[[plugins]]
-url = "https://github.com/delphinus/md-render.nvim"
-depends = ["snacks.nvim"]
-on_ft = ["markdown"]
-on_cmd = ["/^MdRender/"]
-on_map = [{ lhs = '/^<Plug>\(md-render-/', mode = ["n"] }]
-
-[[plugins]]
-url = "https://github.com/dhruvasagar/vim-table-mode"
-on_ft = "markdown"
-
-[[plugins]]
-url = "https://github.com/ixru/nvim-markdown"
-on_ft = "markdown"
-
-[[plugins]]
-url = "https://github.com/roodolv/markdown-toggle.nvim"
-on_ft = "markdown"
-
-# ── tasks ───────────────────────────────────────
-
-[[plugins]]
-url = "https://github.com/stevearc/overseer.nvim"
-on_cmd = [
-  "OverseerOpen",
-  "OverseerClose",
-  "OverseerToggle",
-  "OverseerRun",
-  "OverseerShell",
-  "OverseerTaskAction",
-]
-
-[[plugins]]
-url = "https://github.com/skywind3000/asyncrun.vim"
-on_cmd = "AsyncRun"
-
-[[plugins]]
-url = "https://github.com/vim-test/vim-test"
-when = "false"
-depends = ["asyncrun.vim"]
-on_cmd = ["TestNearest", "TestFile", "TestSuite", "TestLast", "TestVisit"]
-
-# ── filetypes ───────────────────────────────────
-
-[[plugins]]
-url = "https://github.com/aklt/plantuml-syntax"
-on_ft = "plantuml"
-
-[[plugins]]
-url = "https://github.com/Saecki/crates.nvim"
-when = "false"
-on_ft = "rust"
-
-[[plugins]]
-url = "https://github.com/nastevens/vim-cargo-make"
-when = "false"
-
-[[plugins]]
-url = "https://github.com/imsnif/kdl.vim"
-on_ft = "kdl"
-
-[[plugins]]
-url = "https://github.com/fei6409/log-highlight.nvim"
-on_ft = "log"
-
-# ── colorscheme ─────────────────────────────────
-
-[[plugins]]
-url = "https://github.com/jacoborus/tender.vim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/vague-theme/vague.nvim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/AlexvZyl/nordic.nvim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/everviolet/nvim"
-name = "everviolet"
-lazy = true
-
-[[plugins]]
-on_event = {{ vars.on_ev_idle }}
-url = "https://github.com/yukimemi/lumiris.vim"
-depends = ["denops.vim"]
-when = "{{ vars.denops }}"
-
-[[plugins]]
-on_event = {{ vars.on_ev_idle }}
-url = "https://github.com/yukimemi/lumiris.nvim"
-on_cmd = ["/^Lumiris.*$/"]
-
-[[plugins]]
-url = "https://github.com/0xstepit/flow.nvim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/4513ECHO/vim-colors-hatsunemiku"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/AlessandroYorba/Alduin"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/Allianaab2m/penumbra.nvim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/Badacadabra/vim-archery"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/b0o/Lavi"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/uhs-robert/oasis.nvim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/alexpasmantier/hubbamax.nvim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/jdsimcoe/abstract.vim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/ChristianChiarulli/nvcode-color-schemes.vim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/FrenzyExists/aquarium-vim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/KeitaNakamura/neodark.vim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/Matsuuu/pinkmare"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/NLKNguyen/papercolor-theme"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/PHSix/nvim-hybrid"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/RRethy/nvim-base16"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/Rigellute/rigel"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/Styzex/Sonomin.nvim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/adrian5/oceanic-next-vim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/aereal/vim-colors-japanesque"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/ajlende/atlas.vim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/aonemd/quietlight.vim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/archseer/colibri.vim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/arrow2nd/aqua"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/atrnh/magical-girl-vim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/ayu-theme/ayu-vim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/bluz71/vim-nightfly-colors"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/bluz71/vim-nightfly-guicolors"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/catppuccin/nvim"
-name = "catppuccin"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/cocopon/iceberg.vim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/craftzdog/solarized-osaka.nvim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/crispybaccoon/evergarden"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/cseelus/vim-colors-lucid"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/daltonmenezes/aura-theme"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/daschw/leaf.nvim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/diegoulloao/neofusion.nvim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/doums/darcula"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/dracula/vim"
-name = "dracula"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/drewtempelmeyer/palenight.vim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/echasnovski/mini.base16"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/eihigh/vim-aomi-grayscale"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/ellisonleao/gruvbox.nvim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/fenetikm/falcon"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/folke/tokyonight.nvim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/futsuuu/vim-robot"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/gkapfham/vim-vitamin-onec"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/gkeep/iceberg-dark"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/maxmx03/fluoromachine.nvim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/gruvbox-community/gruvbox"
-name = "gruvbox-community"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/habamax/vim-gruvbit"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/ingram1107/vim-zhi"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/jonathanfilip/vim-lucius"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/joshdick/onedark.vim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/jsit/toast.vim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/kihachi2000/yash.nvim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/kjssad/quantum.vim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/kwsp/halcyon-neovim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/kyoh86/momiji"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/ldelossa/vimdark"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/leviosa42/vim-github-theme"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/Pearljak/terracotta.nvim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/lifepillar/vim-solarized8"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/liuchengxu/space-vim-dark"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/liuchengxu/space-vim-theme"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/lourenci/github-colors"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/machakann/vim-colorscheme-kemonofriends"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/machakann/vim-colorscheme-tatami"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/marko-cerovac/material.nvim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/maxmx03/solarized.nvim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/miikanissi/modus-themes.nvim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/monaqa/colorimetry.nvim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/nickburlett/vim-colors-stylus"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/nvimdev/oceanic-material"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/nvimdev/zephyr-nvim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/oxidescheme/nvim"
-name = "oxide"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/oxfist/night-owl.nvim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/pbrisbin/vim-colors-off"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/pineapplegiant/spaceduck"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/loctvl842/monokai-pro.nvim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/polirritmico/monokai-nightasty.nvim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/projekt0n/caret.nvim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/projekt0n/github-nvim-theme"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/rafamadriz/neon"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/rafi/awesome-vim-colorschemes"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/rainglow/vim"
-name = "rainglow"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/ramojus/mellifluous.nvim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/ray-x/aurora"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/rebelot/kanagawa.nvim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/rhysd/vim-color-spring-night"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/rmehri01/onenord.nvim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/romgrk/github-light.vim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/rose-pine/neovim"
-name = "rose-pine"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/sainnhe/edge"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/sainnhe/gruvbox-material"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/savq/melange-nvim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/scottmckendry/cyberdream.nvim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/severij/vadelma"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/shaunsingh/nord.nvim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/sho-87/kanagawa-paper.nvim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/sigmavim/kyotonight"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/sponkurtus2/angelic.nvim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/srcery-colors/srcery-vim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/sts10/vim-pink-moon"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/tiagovla/tokyodark.nvim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/tobi-wan-kenobi/zengarden"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/wadackel/vim-dogrun"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/yasukotelin/shirotelin"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/yazeed1s/oh-lucy.nvim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/yorik1984/newpaper.nvim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/yuttie/hydrangea-vim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/zacanger/angr.vim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/zefei/cake16"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/zenbones-theme/zenbones.nvim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/0x-ximon/acario.nvim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/54L1M/Oshen.nvim"
-lazy = true
-
-[[plugins]]
-url = "https://github.com/lambdalisue/vim-suda"
-on_cmd = ["/^Suda/"]
 
 [[plugins]]
 url = "https://github.com/yukimemi/engawa.nvim"
@@ -1292,4 +90,107 @@ url = "https://github.com/yukimemi/omp-term.nvim"
 on_cmd = ["/^Omp.*$/"]
 dev = true
 dst = "~/src/github.com/yukimemi/omp-term.nvim"
-setup = { terminal_normal = "<Esc>", interrupt_key = "<C-c>", repo_root = "~/src" }
+setup = { terminal_normal = "<Esc>", interrupt_key = "<C-c>", repo_root = ["~/src", "~/dotfiles"], opener = "enew", persistent = true }
+
+# ── completion ──────────────────────────────────
+[[plugins]]
+url = "https://github.com/saghen/blink.lib"
+lazy = true
+
+[[plugins]]
+url = "https://github.com/saghen/blink.cmp"
+on_event = "InsertEnter"
+depends = ["blink.lib"]
+build = "cargo build --release"
+rev = "v1"
+
+# ── edit and motion ─────────────────────────────
+[[plugins]]
+url = "https://github.com/kana/vim-repeat"
+
+[[plugins]]
+url = "https://github.com/kana/vim-operator-user"
+lazy = true
+
+[[plugins]]
+url = "https://github.com/machakann/vim-sandwich"
+depends = ["vim-operator-user", "vim-repeat"]
+on_map = [
+  { lhs = "sa", mode = ["n", "x", "o"] },
+  { lhs = "sd", mode = "n" },
+  { lhs = "sr", mode = "n" },
+]
+
+[[plugins]]
+url = "https://github.com/gbprod/yanky.nvim"
+on_cmd = ["YankyRingHistory", "YankyClearHistory"]
+on_map = [
+  { lhs = "y", mode = ["n", "x"] },
+  { lhs = "p", mode = ["n", "x"] },
+  { lhs = "P", mode = ["n", "x"] },
+  { lhs = "gp", mode = ["n", "x"] },
+  { lhs = "gP", mode = ["n", "x"] },
+  { lhs = "<c-n>", mode = "n" },
+  { lhs = "iy", mode = ["o", "x"] },
+  { lhs = "<leader>p", mode = ["n", "x"], desc = "Yank History" },
+]
+
+# ── files and changes ───────────────────────────
+[[plugins]]
+on_event = {{ vars.on_ev_idle }}
+url = "https://github.com/lewis6991/gitsigns.nvim"
+
+[[plugins]]
+url = "https://github.com/nvim-lua/plenary.nvim"
+lazy = true
+
+[[plugins]]
+url = "https://github.com/mikavilpas/yazi.nvim"
+depends = ["plenary.nvim"]
+on_cmd = "Yazi"
+on_map = [{ lhs = "<up>", mode = "n" }, { lhs = "<c-up>", mode = "n" }]
+
+# ── colorscheme ─────────────────────────────────
+
+[[plugins]]
+on_event = {{ vars.on_ev_idle }}
+url = "https://github.com/yukimemi/lumiris.nvim"
+on_cmd = ["/^Lumiris.*$/"]
+
+[[plugins]]
+url = "https://github.com/folke/tokyonight.nvim"
+lazy = true
+
+[[plugins]]
+url = "https://github.com/catppuccin/nvim"
+name = "catppuccin"
+lazy = true
+
+[[plugins]]
+url = "https://github.com/ellisonleao/gruvbox.nvim"
+lazy = true
+
+[[plugins]]
+url = "https://github.com/rebelot/kanagawa.nvim"
+lazy = true
+
+[[plugins]]
+url = "https://github.com/rose-pine/neovim"
+name = "rose-pine"
+lazy = true
+
+[[plugins]]
+url = "https://github.com/dracula/vim"
+name = "dracula"
+lazy = true
+
+[[plugins]]
+url = "https://github.com/cocopon/iceberg.vim"
+lazy = true
+
+[[plugins]]
+url = "https://github.com/yukimemi/noren.nvim"
+on_cmd = "/^Noren.*$/"
+on_map = [{ lhs = "<F12>", mode = ["n", "t"], desc = "Toggle Noren" }]
+dev = true
+dst = "~/src/github.com/yukimemi/noren.nvim"
