@@ -1,7 +1,7 @@
 -- =============================================================================
 -- File        : before.lua
 -- Author      : yukimemi
--- Last Change : 2026/04/20 21:34:36.
+-- Last Change : 2026/12/07 23:30:18.
 -- =============================================================================
 
 -- Workaround for Neovim editorconfig.lua bug:
@@ -121,6 +121,7 @@ end
 vim.o.ignorecase = true
 vim.o.smartcase = true
 vim.o.smoothscroll = true
+vim.o.relativenumber = true
 if vim.fn.has("win32") == 1 then
   vim.o.shell = "pwsh.exe"
   vim.o.shellcmdflag =

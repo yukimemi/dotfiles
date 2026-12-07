@@ -137,6 +137,8 @@ sessions = true
 # 「diffstat とレビュー内容を人間が目で見てから `merge` と打つ」一手間
 # だけで、機械的なゲートは無人でも変わらない。
 land_approval = false
+# 未解決の指摘をマージ後に自動でフォローアップタスクとして積まない (2026-12-08)。
+file_followups = false
 
 [daemon]
 # Off by default because it bends `magi serve`'s "one run at a time"

@@ -16,10 +16,14 @@ on_ev_buf_open = '["BufReadPre", "BufNewFile"]'
 auto_clean = true
 url_style = "full"
 concurrency = 16
-ai = "claude"
+ai = "omp"
 ai_language = "ja"
 merge_doc = true
 theme_preset = "tokyo-night-storm"
+
+[options.omp]
+model = "openai-codex/gpt-6.2-sol"
+thinking = "high"
 
 [options.theme]
 foreground = "#C0CAF5"
