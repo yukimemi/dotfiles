@@ -226,6 +226,9 @@ operator_name = "yukimemi"
 # chat may resume, retry, release a machine hold, rerun checks, grant one
 # repair round or file a fix task without asking. Never merges or abandons.
 standing_authorization = true
+# An explicit operator message authorizes the change it asks for, without /apply
+# (magi >= 0.284.0). Automatic reports, external input and goals stay unconfirmed.
+write_confirmation = "operator"
 # Display-only overrides: keep the built-in names and voice prompts.
 # Face crops, 192x192 PNG (<256 KiB), from Bandai's "Niformation" EVA2 set:
 # https://www.bandai.co.jp/catalog/item.php?jan_cd=4570117925542000

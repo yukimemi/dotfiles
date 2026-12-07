@@ -15,7 +15,7 @@ local function history(kind)
   local chronicle = require("chronicle")
   require("kiri").pick(chronicle[kind](), function(path)
     vim.cmd.edit({ args = { path } })
-  end, { title = "Chronicle " .. kind })
+  end, { title = "Chronicle " .. kind, sort = "index:asc" })
 end
 
 vim.keymap.set("n", "mr", function() history("read") end, { desc = "Chronicle Read" })

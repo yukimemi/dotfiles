@@ -85,6 +85,7 @@
 
 # others
 /home/.claude/plugins/store/
+/home/.claude/skills/.trash/
 /home/.codex/auth.json.lock
 /home/.codex/auth.lock
 /home/.codex/herdr-agent-state.ps1
@@ -118,7 +119,6 @@
 /home/.config/shun/config.local.toml
 /home/.config/tool_state
 /home/.config/uv/uv-receipt.json
-/home/.claude/skills/.trash/
 /home/.config/yazi/plugins/
 /home/.gemini/antigravity-cli/antigravity-oauth-token
 /home/.gemini/antigravity-cli/knowledge/knowledge.lock
