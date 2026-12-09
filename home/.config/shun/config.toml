@@ -166,7 +166,7 @@ completion = "path"
 name = "MemoNew"
 path = "todoke"
 args = [
-  '{{ vars.memo_path }}/{{ now() | date(format="%Y-%m-%d") }}-{{ args }}.md',
+  '{{ vars.memo_path }}/{{ now(timezone="Asia/Tokyo") | date(format="%Y-%m-%d") }}-{{ args }}.md',
 ]
 completion = "none"
 
@@ -181,7 +181,7 @@ completion_search_mode = "migemo"
 name = "JunkNew"
 path = "todoke"
 args = [
-  '{{ vars.junk_path }}/{{ now() | date(format="%Y") }}/{{ now() | date(format="%m") }}/{{ now() | date(format="%Y-%m-%d") }}-{{ now() | date(format="%H%M%S") }}.{{ args }}',
+  '{{ vars.junk_path }}/{{ now(timezone="Asia/Tokyo") | date(format="%Y") }}/{{ now(timezone="Asia/Tokyo") | date(format="%m") }}/{{ now(timezone="Asia/Tokyo") | date(format="%Y-%m-%d") }}-{{ now(timezone="Asia/Tokyo") | date(format="%H%M%S") }}.{{ args }}',
 ]
 completion = "none"
 
