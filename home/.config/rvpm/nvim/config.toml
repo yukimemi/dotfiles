@@ -49,6 +49,10 @@ url = "https://github.com/yukimemi/rvpm.nvim"
 url = "https://github.com/yukimemi/kiri.nvim"
 
 [[plugins]]
+url = "https://github.com/yukimemi/irodori.nvim"
+setup = { main = "irodori", opts = {} }
+
+[[plugins]]
 url = "https://github.com/yukimemi/chronicle.nvim"
 on_event = ["BufReadPre", "BufNewFile", "BufWritePost"]
 on_cmd = ["/^Chronicle.*$/"]
