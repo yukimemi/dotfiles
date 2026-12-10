@@ -132,7 +132,7 @@ require("irodori").setup({
         if ctx.width > 96 then
           local buf = vim.bo[ctx.buf]
           local encoding = buf.fileencoding ~= "" and buf.fileencoding or vim.o.encoding
-          local bom = buf.bomb and "+BOM" or "-BOM"
+          local bom = buf.bomb and " " or ""
           return { text = " " .. encoding .. bom .. "   " .. buf.fileformat, hl = muted }
         end
       end,
