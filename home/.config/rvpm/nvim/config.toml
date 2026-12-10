@@ -50,7 +50,6 @@ url = "https://github.com/yukimemi/kiri.nvim"
 
 [[plugins]]
 url = "https://github.com/yukimemi/irodori.nvim"
-setup = { main = "irodori", opts = {} }
 
 [[plugins]]
 url = "https://github.com/yukimemi/chronicle.nvim"
