@@ -96,7 +96,10 @@ setup = { terminal_normal = "<Esc>", interrupt_key = "<C-c>", repo_root = ["~/sr
 [[plugins]]
 url = "https://github.com/yukimemi/noren.nvim"
 on_cmd = "/^Noren.*$/"
-on_map = [{ lhs = "<F12>", mode = ["n", "t"], desc = "Toggle Noren" }]
+on_map = [
+  { lhs = "<F12>", mode = ["n", "t"], desc = "Toggle Noren" },
+  { lhs = "<S-F12>", mode = ["n", "t"], desc = "Open New Noren Session" },
+]
 
 # ── completion ──────────────────────────────────
 [[plugins]]
