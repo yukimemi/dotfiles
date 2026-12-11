@@ -90,7 +90,7 @@ on_cmd = ["Engawa"]
 
 [[plugins]]
 url = "https://github.com/yukimemi/omp-term.nvim"
-on_cmd = ["/^Omp.*$/"]
+on_cmd = ["/^Omp.*$/", "OmpScrollAnimationOff", "OmpScrollAnimationRestore"]
 setup = { terminal_normal = "<Esc>", interrupt_key = "<C-c>", repo_root = ["~/src", "~/dotfiles"], opener = "enew", persistent = true }
 
 [[plugins]]

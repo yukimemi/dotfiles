@@ -219,8 +219,3 @@ vim.keymap.set("n", "sh", "<cmd>sp<cr>", { silent = true, noremap = true })
 vim.keymap.set("n", "st", "<cmd>tabnew<cr>", { silent = true, noremap = true })
 vim.keymap.set("n", "sv", "<cmd>vs<cr>", { silent = true, noremap = true })
 vim.keymap.set("n", "sw", "<c-w>w", { silent = true, noremap = true })
-
-local ok, ui2 = pcall(require, 'vim._core.ui2')
-if ok and ui2 then
-  pcall(ui2.enable, {})
-end

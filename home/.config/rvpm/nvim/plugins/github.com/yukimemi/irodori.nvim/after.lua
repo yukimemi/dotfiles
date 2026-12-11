@@ -98,6 +98,8 @@ local branch = accent("Branch", c.green, c.bg, true)
 local muted = accent("Muted", c.muted, c.bg)
 local number = accent("Number", c.muted, c.bg)
 local current = accent("CurrentNumber", c.bg, c.blue, true)
+local search = accent("PromptSearch", c.green, c.surface, true)
+local level = vim.log.levels
 
 require("irodori").setup({
   components = {
@@ -173,6 +175,38 @@ require("irodori").setup({
           hl = focused and current or number,
         }
       end,
+    },
+  },
+  cmdline = {
+    width = 64,
+    row = 0.25,
+    border = "rounded",
+    normal_hl = accent("PromptBody", c.fg, c.surface),
+    icons = { [":"] = "", ["/"] = "", ["?"] = "", ["="] = "", [""] = "" },
+    highlights = {
+      [":"] = accent("PromptCommand", c.blue, c.surface, true),
+      ["/"] = search,
+      ["?"] = search,
+      ["="] = accent("PromptExpression", c.purple, c.surface, true),
+      [""] = accent("PromptInput", c.yellow, c.surface, true),
+    },
+  },
+  notifications = {
+    position = "top-right",
+    border = "rounded",
+    icons = {
+      [level.TRACE] = "",
+      [level.DEBUG] = "",
+      [level.INFO] = diagnostic_icons.info,
+      [level.WARN] = diagnostic_icons.warn,
+      [level.ERROR] = diagnostic_icons.error,
+    },
+    highlights = {
+      [level.TRACE] = accent("ToastTrace", c.muted),
+      [level.DEBUG] = accent("ToastDebug", c.purple),
+      [level.INFO] = accent("ToastInfo", c.cyan),
+      [level.WARN] = accent("ToastWarn", c.yellow),
+      [level.ERROR] = accent("ToastError", c.pink),
     },
   },
 })
