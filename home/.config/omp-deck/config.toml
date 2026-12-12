@@ -21,7 +21,7 @@ list = [
   "claude-opus-5-5",
   "claude-haiku-5-5",
   "openai-codex/gpt-6.2-sol",
-  "openai-codex/gpt-6.2-astra",
+  "openai-codex/gpt-6.3-astra",
   "openai-codex/gpt-6-luna",
   "gemini-4-neon",
   "gemini-4-argon",

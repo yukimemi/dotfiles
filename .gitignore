@@ -136,3 +136,5 @@
 /home/.omp/update/auto-update.json
 /home/.omp/update/auto-update.log
 /home/.omp/update/install.lock
+/home/.config/nagi/market-arb.db.lock-journal
+/home/.config/nagi/record-arb.mjs
