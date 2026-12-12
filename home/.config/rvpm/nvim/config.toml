@@ -149,6 +149,15 @@ on_map = [
   { lhs = "<leader>p", mode = ["n", "x"], desc = "Yank History" },
 ]
 
+[[plugins]]
+url = "https://github.com/yukimemi/patto.nvim"
+on_map = [
+  { lhs = "ss", mode = "n" },
+  { lhs = "<leader>s", mode = "n" },
+  { lhs = "<leader>S", mode = "n" },
+]
+setup = { jump = "ss", jump_all = "<leader>s", jump_char = "<leader>S" }
+
 # ── files and changes ───────────────────────────
 [[plugins]]
 url = "https://github.com/lewis6991/gitsigns.nvim"
