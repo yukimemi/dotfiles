@@ -53,31 +53,31 @@ url = "https://github.com/yukimemi/irodori.nvim"
 
 [[plugins]]
 url = "https://github.com/yukimemi/chronicle.nvim"
-on_event = ["BufReadPre", "BufNewFile", "BufWritePost"]
 on_cmd = ["/^Chronicle.*$/"]
+on_event = ["BufReadPre", "BufNewFile", "BufWritePost"]
 on_map = [
   { lhs = "mr", mode = "n", desc = "Chronicle Read" },
   { lhs = "mw", mode = "n", desc = "Chronicle Write" },
 ]
 
 [[plugins]]
-on_event = {{ vars.on_ev_buf_open }}
 url = "https://github.com/yukimemi/silentsaver.nvim"
 on_cmd = ["/^SilentSaver.*$/"]
+on_event = {{ vars.on_ev_buf_open }}
 
 [[plugins]]
-on_event = {{ vars.on_ev_buf_open }}
 url = "https://github.com/yukimemi/autoreplacer.nvim"
 on_cmd = ["/^AutoReplacer.*$/"]
+on_event = {{ vars.on_ev_buf_open }}
 
 [[plugins]]
 url = "https://github.com/yukimemi/ahdr.nvim"
 on_cmd = ["/^Ahdr.*$/"]
 
 [[plugins]]
-on_event = {{ vars.on_ev_idle }}
 url = "https://github.com/yukimemi/autocursor.nvim"
 on_cmd = ["/^EnableAutoCursor/", "/^DisableAutoCursor/"]
+on_event = {{ vars.on_ev_idle }}
 setup = {}
 
 [[plugins]]
@@ -108,10 +108,10 @@ lazy = true
 
 [[plugins]]
 url = "https://github.com/saghen/blink.cmp"
-on_event = "InsertEnter"
-depends = ["blink.lib"]
-build = "cargo build --release"
 rev = "v1"
+depends = ["blink.lib"]
+on_event = "InsertEnter"
+build = "cargo build --release"
 
 [[plugins]]
 url = "https://github.com/thinca/vim-ambicmd"
@@ -151,8 +151,8 @@ on_map = [
 
 # ── files and changes ───────────────────────────
 [[plugins]]
-on_event = {{ vars.on_ev_idle }}
 url = "https://github.com/lewis6991/gitsigns.nvim"
+on_event = {{ vars.on_ev_idle }}
 
 [[plugins]]
 url = "https://github.com/nvim-lua/plenary.nvim"
@@ -167,9 +167,9 @@ on_map = [{ lhs = "<up>", mode = "n" }, { lhs = "<c-up>", mode = "n" }]
 # ── colorscheme ─────────────────────────────────
 
 [[plugins]]
-on_event = {{ vars.on_ev_idle }}
 url = "https://github.com/yukimemi/lumiris.nvim"
 on_cmd = ["/^Lumiris.*$/"]
+on_event = {{ vars.on_ev_idle }}
 
 [[plugins]]
 url = "https://github.com/folke/tokyonight.nvim"
