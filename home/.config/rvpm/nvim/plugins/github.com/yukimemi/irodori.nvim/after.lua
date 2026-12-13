@@ -101,8 +101,6 @@ local search = accent("PromptSearch", c.green, c.surface, true)
 local level = vim.log.levels
 hl("IrodoriTabActive", c.bg, c.purple, true)
 
--- Clear a custom group so a previous load cannot mask missing highlights support.
-vim.api.nvim_set_hl(0, number, {})
 require("irodori").setup({
   highlights = highlights,
   components = {
