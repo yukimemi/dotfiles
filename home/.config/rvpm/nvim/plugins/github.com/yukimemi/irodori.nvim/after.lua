@@ -101,6 +101,8 @@ local search = accent("PromptSearch", c.green, c.surface, true)
 local level = vim.log.levels
 hl("IrodoriTabActive", c.bg, c.purple, true)
 
+-- Clear a custom group so a previous load cannot mask missing highlights support.
+vim.api.nvim_set_hl(0, number, {})
 require("irodori").setup({
   highlights = highlights,
   components = {
@@ -212,8 +214,7 @@ require("irodori").setup({
   },
 })
 
--- Older locked revisions ignore highlights and leave the default tab link.
-if vim.api.nvim_get_hl(0, { name = "IrodoriTabActive", create = false }).link == "IrodoriFilename" then
+if not vim.api.nvim_get_hl(0, { name = number, create = false }).fg then
   local function apply_palette()
     for name, spec in pairs(highlights) do
       vim.api.nvim_set_hl(0, name, spec)
