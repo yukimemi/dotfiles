@@ -15,7 +15,6 @@ vim.o.ruler = false
 local highlights = {}
 local function hl(name, fg, bg, bold)
   highlights[name] = { fg = fg, bg = bg, bold = bold }
-  vim.api.nvim_set_hl(0, name, highlights[name])
   return name
 end
 
@@ -100,8 +99,10 @@ local number = accent("Number", c.muted, c.bg)
 local current = accent("CurrentNumber", c.bg, c.blue, true)
 local search = accent("PromptSearch", c.green, c.surface, true)
 local level = vim.log.levels
+hl("IrodoriTabActive", c.bg, c.purple, true)
 
 require("irodori").setup({
+  highlights = highlights,
   components = {
     buffers = {
       label = function(buf, name)
@@ -211,14 +212,3 @@ require("irodori").setup({
   },
 })
 
--- Irodori generates this group during setup; override it afterwards.
-hl("IrodoriTabActive", c.bg, c.purple, true)
-
-vim.api.nvim_create_autocmd("ColorScheme", {
-  group = vim.api.nvim_create_augroup("IrodoriModernPalette", { clear = true }),
-  callback = function()
-    for name, spec in pairs(highlights) do
-      vim.api.nvim_set_hl(0, name, spec)
-    end
-  end,
-})
