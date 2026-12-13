@@ -212,3 +212,18 @@ require("irodori").setup({
   },
 })
 
+-- Older locked revisions ignore highlights and leave the default tab link.
+if vim.api.nvim_get_hl(0, { name = "IrodoriTabActive", create = false }).link == "IrodoriFilename" then
+  local function apply_palette()
+    for name, spec in pairs(highlights) do
+      vim.api.nvim_set_hl(0, name, spec)
+    end
+  end
+
+  apply_palette()
+  vim.api.nvim_create_autocmd("ColorScheme", {
+    group = vim.api.nvim_create_augroup("IrodoriModernPalette", { clear = true }),
+    callback = apply_palette,
+  })
+end
+
