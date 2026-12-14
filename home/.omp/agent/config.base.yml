@@ -15,6 +15,7 @@ completion:
   notify: "off"
 composer:
   shape: rail
+cycleOrder: [hydrogen, neon, sol, astra, sonnet, opus, deepseek]
 defaultThinkingLevel: auto
 dev:
   autoqaConsent: granted
@@ -28,12 +29,19 @@ marketplace:
 memory:
   backend: local
 modelRoles:
-  advisor: openai-codex/gpt-6.2-astra
+  advisor: openai-codex/gpt-6.3-astra
+  astra: openai-codex/gpt-6.3-astra
+  deepseek: openrouter/deepseek/deepseek-v4-flash
   default: anthropic/claude-sonnet-5-5
   designer: anthropic/claude-opus-5-5
-  plan: openai-codex/gpt-6.2-astra
+  hydrogen: google/gemini-4-hydrogen
+  neon: google/gemini-4-neon
+  opus: anthropic/claude-opus-5-5
+  plan: openai-codex/gpt-6.3-astra
   slow: anthropic/claude-opus-5-5
   smol: openai-codex/gpt-6.2-sol
+  sol: openai-codex/gpt-6.2-sol
+  sonnet: anthropic/claude-sonnet-5-5
   tiny: deepseek/deepseek-v4-flash
   vision: anthropic/claude-opus-5-5
 setupVersion: 3
