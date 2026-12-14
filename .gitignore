@@ -138,3 +138,4 @@
 /home/.omp/update/install.lock
 /home/.config/nagi/market-arb.db.lock-journal
 /home/.config/nagi/record-arb.mjs
+/home/.config/nagi/market-arb-alt.db.lock-journal
