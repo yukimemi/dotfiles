@@ -14,14 +14,33 @@ colorBlindMode: true
 completion:
   notify: "off"
 composer:
+  providerIcon: false
   shape: rail
-cycleOrder: [hydrogen, neon, sol, astra, sonnet, opus, deepseek]
+cycleOrder:
+- hydrogen
+- neon
+- sol
+- astra
+- sonnet
+- opus
+- deepseek
 defaultThinkingLevel: auto
 dev:
   autoqaConsent: granted
 display:
   shimmer: kitt
   showTokenUsage: true
+  usage:
+    items:
+    - turn.time
+    - turn.tokens
+    - turn.cost
+    - request.stamp
+    - request.input
+    - request.output
+    - request.cache
+    - request.ttft
+    - request.rate
 extendedContext: false
 hideThinkingBlock: true
 marketplace:
@@ -48,8 +67,11 @@ setupVersion: 3
 startup:
   quiet: true
 statusLine:
+  contextLine: embedded
+  preset: default
   separator: slash
-  transparent: false
+  sessionAccent: true
+  transparent: true
 symbolPreset: nerd
 theme:
   dark: dark-tokyo-night
