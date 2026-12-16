@@ -1,0 +1,20 @@
+# PAIR PAPER only. Relative paths are resolved beside this config file.
+# These are existing, read-only public L2 recorder databases, not spot data.
+btc_db = "market-arb.db"      # gmo / BTC_JPY / leverage
+xrp_db = "market-arb-alt.db"  # gmo_XRP_leverage / XRP_JPY / leverage
+state_db = "pair-paper-grace1500.db"
+
+latency_ms = 500
+phase_ms = 0
+grace_ms = 1500               # Recorder batches every 1000 ms; allow time for commit.
+slippage_bps = "0.5"
+fee_bps = ["0", "0"]          # BTC, XRP; 4 bps daily leverage modeled separately.
+port = 8794
+
+# No webhook_env: notifications are off. No [[accounts]]: frozen A–D defaults.
+# Before a prospective launch, enter only the maintenance schedule known then.
+# Days are ISO weekdays (1 = Monday, 7 = Sunday); times are local JST.
+[[maintenance]]
+days = [6]
+start = "09:00"
+end = "11:00"

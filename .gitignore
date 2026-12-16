@@ -139,3 +139,9 @@
 /home/.config/nagi/market-arb.db.lock-journal
 /home/.config/nagi/record-arb.mjs
 /home/.config/nagi/market-arb-alt.db.lock-journal
+/home/.config/nagi/pair-paper.db.writer
+/home/.config/nagi/pair-paper.db.writer-journal
+/home/.config/nagi/pair-paper-grace1500.db.writer
+/home/.config/nagi/pair-paper-grace1500.db.writer-journal
+/home/.config/nagi/pair-paper-grace250.toml
+/home/.config/nagi/pair-v0.6.0/
