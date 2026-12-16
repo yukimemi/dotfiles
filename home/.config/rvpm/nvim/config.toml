@@ -49,6 +49,9 @@ url = "https://github.com/yukimemi/rvpm.nvim"
 url = "https://github.com/yukimemi/kiri.nvim"
 
 [[plugins]]
+url = "https://github.com/yukimemi/kiri-source-chronicle.nvim"
+
+[[plugins]]
 url = "https://github.com/yukimemi/irodori.nvim"
 
 [[plugins]]
