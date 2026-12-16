@@ -1,8 +1,6 @@
 local kiri = require("kiri")
 
-local suffix = vim.fn.has("win32") == 1 and ".exe" or ""
 kiri.setup({
-  bin = vim.fn.expand("~/src/github.com/yukimemi/kiri/target/debug/kiri" .. suffix),
   prewarm = true,
   ui_select = true,
 })
