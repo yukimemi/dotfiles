@@ -1,3 +1,6 @@
 # Retired configs kept in the repo for reference but no longer deployed.
 # GlazeWM / Zebar -> leopardWM.
 home/.glzr/
+
+# Antigravity CLI scratch projects can contain their own Tera templates.
+/home/.gemini/antigravity-cli/brain/
