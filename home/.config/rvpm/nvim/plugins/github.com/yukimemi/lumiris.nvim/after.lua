@@ -13,3 +13,6 @@ require("lumiris").setup({
   -- Loading on apply is delegated to rvpm's ColorSchemePre hook.
   colors_path = { vim.fn.expand("~/.cache/rvpm/nvim/plugins/repos") },
 })
+-- Load preferences on lazy setup, not during statusline rendering.
+require("lumiris.state").load()
+vim.cmd.redrawstatus()

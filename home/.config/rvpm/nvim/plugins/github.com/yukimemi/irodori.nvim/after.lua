@@ -142,6 +142,17 @@ require("irodori").setup({
     },
     right = {
       "diagnostics",
+      function()
+        local name = vim.g.colors_name
+        local state = package.loaded["lumiris.state"]
+        if not name or name == "" then
+          name = "default"
+        elseif state then
+          name = name .. ": " .. state.weight(name)
+            .. (state.is_hated(name) and " (excluded)" or "")
+        end
+        return { text = " " .. name, hl = muted }
+      end,
       pill("Type", c.surface, c.purple)(" %y"),
       pill("Position", c.purple, c.bg)(" %l:%c"),
       pill("Progress", c.green, c.bg)(" %p%%"),
