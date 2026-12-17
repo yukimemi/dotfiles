@@ -73,12 +73,21 @@ window_title = "Edge"
 {%- endif %}
 hotkey = "F11"
 hotkey_mode = "activate"
-{%- if vars.excel %}
 
+{%- if vars.excel %}
 # F9 Excel, only on machines with yui `vars.excel = true`.
 [[apps]]
 name = "Excel"
 path = "C:/Program Files/Microsoft Office/root/Office16/EXCEL.EXE"
 hotkey = "F9"
+hotkey_mode = "activate"
+{%- endif %}
+
+{%- if vars.word %}
+# F9 word, only on machines with yui `vars.word = true`.
+[[apps]]
+name = "Word"
+path = "C:/Program Files/Microsoft Office/root/Office16/WINWORD.EXE"
+hotkey = "F7"
 hotkey_mode = "activate"
 {%- endif %}
