@@ -148,20 +148,6 @@ on_map = [
 ]
 
 [[plugins]]
-url = "https://github.com/gbprod/yanky.nvim"
-on_cmd = ["YankyRingHistory", "YankyClearHistory"]
-on_map = [
-  { lhs = "y", mode = ["n", "x"] },
-  { lhs = "p", mode = ["n", "x"] },
-  { lhs = "P", mode = ["n", "x"] },
-  { lhs = "gp", mode = ["n", "x"] },
-  { lhs = "gP", mode = ["n", "x"] },
-  { lhs = "<c-n>", mode = "n" },
-  { lhs = "iy", mode = ["o", "x"] },
-  { lhs = "<leader>p", mode = ["n", "x"], desc = "Yank History" },
-]
-
-[[plugins]]
 url = "https://github.com/yukimemi/patto.nvim"
 on_map = [
   { lhs = "ss", mode = "n" },
