@@ -113,7 +113,11 @@ function Get-PairProcess {
 }
 
 function Get-PortOwners {
-  Get-NetTCPConnection -ErrorAction Stop | Where-Object { $_.State -eq 'Listen' -and $_.LocalPort -eq $port } |
+  # Tailscale Serve listens on the same port on its own addresses, not on loopback.
+  Get-NetTCPConnection -ErrorAction Stop | Where-Object {
+    $_.State -eq 'Listen' -and $_.LocalPort -eq $port -and
+      $_.LocalAddress -in @('127.0.0.1', '0.0.0.0', '::', '::ffff:127.0.0.1')
+  } |
     Select-Object -ExpandProperty OwningProcess -Unique
 }
 
