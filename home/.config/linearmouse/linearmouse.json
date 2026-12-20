@@ -1,5 +1,5 @@
 {
-  "$schema" : "https:\/\/schema.linearmouse.app\/0.12.0",
+  "$schema" : "https:\/\/schema.linearmouse.app\/0.14.0",
   "schemes" : [
     {
       "buttons" : {
@@ -36,6 +36,21 @@
           "productID" : "0x6621",
           "productName" : "MA-BBS523",
           "vendorID" : "0x32c2"
+        }
+      },
+      "scrolling" : {
+        "reverse" : {
+          "vertical" : true
+        }
+      }
+    },
+    {
+      "if" : {
+        "device" : {
+          "category" : "mouse",
+          "productID" : "0xaa22",
+          "productName" : "BT5.2 Mouse",
+          "vendorID" : "0x1235"
         }
       },
       "scrolling" : {
