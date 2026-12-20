@@ -133,7 +133,8 @@ vim.api.nvim_create_autocmd("BufEnter", {
   group = vim.api.nvim_create_augroup("ProjectLcd", { clear = true }),
   desc = "Follow the current file's project root when project_lcd_auto is enabled",
   callback = function()
-    if vim.g.project_lcd_auto == true then
+    -- Session files still resolve relative paths after BufEnter.
+    if vim.g.project_lcd_auto == true and vim.g.SessionLoad ~= 1 then
       project_lcd(true)
     end
   end,
