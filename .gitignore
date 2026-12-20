@@ -147,3 +147,5 @@
 /home/.omp/update/auto-update.json
 /home/.omp/update/auto-update.log
 /home/.omp/update/install.lock
+/home/.config/nagi/lead-paper.db.writer
+/home/.config/nagi/lead-paper.db.writer-journal

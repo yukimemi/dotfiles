@@ -49,14 +49,6 @@ url = "https://github.com/yukimemi/rvpm.nvim"
 url = "https://github.com/yukimemi/kiri.nvim"
 
 [[plugins]]
-url = "https://github.com/yukimemi/kiri-source-chronicle.nvim"
-depends = ["kiri.nvim", "chronicle.nvim"]
-on_map = [
-  { lhs = "mr", mode = "n", desc = "Chronicle Read" },
-  { lhs = "mw", mode = "n", desc = "Chronicle Write" },
-]
-
-[[plugins]]
 url = "https://github.com/yukimemi/irodori.nvim"
 
 [[plugins]]

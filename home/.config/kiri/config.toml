@@ -1,0 +1,35 @@
+[sources.chronicle_read]
+kind = "path_list"
+file = "~/.cache/chronicle/read"
+
+[sources.chronicle_write]
+kind = "path_list"
+file = "~/.cache/chronicle/write"
+
+[pickers.chronicle_read]
+display_format = '{% raw %}{{ parts.name }}  {{ parts.dir }}{% endraw %}'
+
+[pickers.chronicle_read.sorter]
+empty_query_order = "index:asc"
+
+[pickers.chronicle_read.display_parts.name]
+text = '{% raw %}{{ path | path_file_name }}{% endraw %}'
+style = "accent"
+
+[pickers.chronicle_read.display_parts.dir]
+text = '{% raw %}{{ path | path_parent }}{% endraw %}'
+style = "muted"
+
+[pickers.chronicle_write]
+display_format = '{% raw %}{{ parts.name }}  {{ parts.dir }}{% endraw %}'
+
+[pickers.chronicle_write.sorter]
+empty_query_order = "index:asc"
+
+[pickers.chronicle_write.display_parts.name]
+text = '{% raw %}{{ path | path_file_name }}{% endraw %}'
+style = "accent"
+
+[pickers.chronicle_write.display_parts.dir]
+text = '{% raw %}{{ path | path_parent }}{% endraw %}'
+style = "muted"

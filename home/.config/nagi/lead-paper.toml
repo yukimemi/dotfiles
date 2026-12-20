@@ -1,0 +1,3 @@
+[lead]
+state_db = "lead-paper.db"
+status_port = 8795
