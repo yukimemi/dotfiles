@@ -103,6 +103,9 @@
 /home/.config/homebrew/trust.json
 /home/.config/ibus/bus/
 /home/.config/mozc/.session.ipc
+/home/.config/nagi/lead-paper.db.writer
+/home/.config/nagi/lead-paper.db.writer-journal
+/home/.config/nagi/lead-v0.8.0/
 /home/.config/nagi/market-arb-alt.db.lock-journal
 /home/.config/nagi/market-arb.db.lock-journal
 /home/.config/nagi/pair-paper-grace1500.db.writer
@@ -147,5 +150,3 @@
 /home/.omp/update/auto-update.json
 /home/.omp/update/auto-update.log
 /home/.omp/update/install.lock
-/home/.config/nagi/lead-paper.db.writer
-/home/.config/nagi/lead-paper.db.writer-journal
