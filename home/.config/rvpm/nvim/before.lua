@@ -12,6 +12,8 @@
 -- no-op instead of a crash, without touching any real editorconfig behavior.
 vim.api.nvim_create_augroup("nvim.editorconfig", { clear = false })
 
+vim.g.project_lcd_auto = true
+
 -- Startup time
 local startup_start_time = vim.fn.reltime()
 local startup_timer_augroup = vim.api.nvim_create_augroup("MyStartupTime", { clear = true })

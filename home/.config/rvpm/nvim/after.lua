@@ -106,6 +106,40 @@ local function open_directory()
 end
 vim.keymap.set("n", "go", open_directory, { silent = true, noremap = true, desc = "Open current directory" })
 
+local function project_lcd(automatic)
+  local file = vim.api.nvim_buf_get_name(0)
+  local is_file = vim.bo.buftype == "" and file ~= ""
+  if automatic and not is_file then
+    return
+  end
+  local start = is_file and vim.fs.dirname(file) or vim.fn.getcwd()
+  local root = vim.fs.root(start, function(name)
+    return name == ".jj" or name == ".git"
+  end)
+  if not root then
+    if not automatic then
+      vim.notify("No .jj or .git found above " .. start, vim.log.levels.WARN)
+    end
+    return
+  end
+  vim.cmd("lcd " .. vim.fn.fnameescape(root))
+end
+
+vim.api.nvim_create_user_command("ProjectLcd", function()
+  project_lcd(false)
+end, { desc = "Change window directory to the nearest jj or Git root" })
+
+vim.api.nvim_create_autocmd("BufEnter", {
+  group = vim.api.nvim_create_augroup("ProjectLcd", { clear = true }),
+  desc = "Follow the current file's project root when project_lcd_auto is enabled",
+  callback = function()
+    -- Session files still resolve relative paths after BufEnter.
+    if vim.g.project_lcd_auto == true and vim.g.SessionLoad ~= 1 then
+      project_lcd(true)
+    end
+  end,
+})
+
 -- Resolve root-anchored ignore entries relative to their .gitignore for gf.
 vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
   group = vim.api.nvim_create_augroup("gitignore_gf", { clear = true }),
