@@ -58,11 +58,12 @@ extra_args = ["--thinking", "medium"]
 # 配列は先頭から席に座り、graph.* の人数を超えた分は quota 切れ・失敗時の
 # バックアップ順になる（implementers/judges/reviewers は roster を左から順に、
 # fixer/chatter/conductor/synthesizer はチェーンとして各1回ずつ試す）。
-implementers = ["sol", "neon", "sonnet", "astra", "opus"]
-# Rotated so no judge sits on its own candidate. Only matters when a task asks
-# for more than one candidate.
-judges = ["sol", "neon", "sonnet", "opus", "astra"]
-reviewers = ["sonnet", "sol", "neon", "opus", "astra"]
+# language_judge 以外は Codex 系 (sol / astra) を先に使い、他社モデルは後ろに置く。
+implementers = ["sol", "astra", "opus", "sonnet", "neon"]
+# Only matters when a task asks for more than one candidate.
+judges = ["sol", "astra", "opus", "sonnet", "neon"]
+# 2席目は opus: 実装と同じ Codex 系だけでレビューを終わらせない。
+reviewers = ["sol", "opus", "astra", "sonnet", "neon"]
 # Not the winner's own author by default: the fixer would inherit the
 # implementer's 100-turn session, and with it the whole accumulated cache-read
 # bill.
@@ -70,7 +71,7 @@ reviewers = ["sonnet", "sol", "neon", "opus", "astra"]
 # That no longer holds for a solo task, where sonnet implements and sonnet
 # fixes. Left as it is on purpose: the reason above is cost, not correctness,
 # and the seat that just wrote the patch is the one that knows why.
-fixer = ["sol", "sonnet", "astra", "opus"]
+fixer = ["sol", "astra", "opus", "sonnet"]
 # Who runs the `magi plan` CLI interview. Also the fallback for `chatter`
 # below when that is unset, so Planning and Talk land here too if nobody
 # picked a chatter.
@@ -80,20 +81,19 @@ fixer = ["sol", "sonnet", "astra", "opus"]
 # than `magi plan`, and opus is also a judge seat above - the two together
 # caused a chat turn to time out (`agent opus did not answer within 300s`)
 # while a competition's judge wave was running concurrently.
-chatter = ["sol", "sonnet", "opus"]
+chatter = ["sol", "astra", "opus", "sonnet"]
 # Small yes/no judgement: is the PR title/body English? Cheap and fast, so
 # haiku. On any failure magi keeps its built-in heuristics.
 language_judge = ["haiku", "sol", "sonnet"]
-# Arranges the queue between polls (`crate::conduct`). Pinned to opus so it
-# doesn't fall back to sharing a seat with the judge/reviewer roster above.
-conductor = ["sol", "sonnet", "opus"]
+# Arranges the queue between polls (`crate::conduct`).
+conductor = ["sol", "astra", "sonnet", "opus"]
 # Design-deliberation seats (`graph::Runner::advise`), independent of judges:
 # a design sketch is worth spending the strong models on, unlike the judge
 # panel above which only has to rank.
-advisors = ["opus", "sol", "neon", "sonnet", "astra"]
+advisors = ["sol", "astra", "opus", "sonnet", "neon"]
 # Blends the advisors' proposals into one brief. Just synthesis, not judgment,
-# so sonnet rather than opus.
-synthesizer = ["sol", "sonnet", "opus"]
+# so sol rather than astra.
+synthesizer = ["sol", "astra", "sonnet", "opus"]
 
 # The shape of a run is a preference about time and money, not about any one
 # repository. A repo that genuinely needs a different shape says so in its own
