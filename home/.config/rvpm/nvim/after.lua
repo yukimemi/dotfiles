@@ -1,7 +1,7 @@
 -- =============================================================================
 -- File        : after.lua
 -- Author      : yukimemi
--- Last Change : 2026/05/31 17:07:56.
+-- Last Change : 2026/12/20 16:31:26.
 -- =============================================================================
 
 -- rvpm: open in terminal buffer, reuse if already running
@@ -74,7 +74,7 @@ end
 if vim.fn.exists(":GuiWindowOpacity") == 2 then
   vim.cmd("GuiWindowOpacity 0.9")
 end
---
+
 -- Fallback colorscheme
 vim.o.background = "dark"
 vim.cmd("colorscheme habamax")
