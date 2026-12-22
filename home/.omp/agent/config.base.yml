@@ -23,6 +23,7 @@ cycleOrder:
 - astra
 - sonnet
 - opus
+- fable
 - deepseek
 defaultThinkingLevel: auto
 dev:
@@ -52,17 +53,18 @@ modelRoles:
   astra: openai-codex/gpt-6.3-astra
   deepseek: openrouter/deepseek/deepseek-v4-flash
   default: openai-codex/gpt-6.2-sol
-  designer: anthropic/claude-opus-5-5
+  designer: anthropic/claude-opus-5-6
+  fable: anthropic/claude-fable-5-2
   hydrogen: google/gemini-4-hydrogen
   neon: google/gemini-4-neon
-  opus: anthropic/claude-opus-5-5
+  opus: anthropic/claude-opus-5-6
   plan: openai-codex/gpt-6.3-astra
-  slow: anthropic/claude-opus-5-5
+  slow: anthropic/claude-opus-5-6
   smol: openai-codex/gpt-6.2-sol
   sol: openai-codex/gpt-6.2-sol
-  sonnet: anthropic/claude-sonnet-5-5
+  sonnet: anthropic/claude-sonnet-5-6
   tiny: deepseek/deepseek-v4-flash
-  vision: anthropic/claude-opus-5-5
+  vision: anthropic/claude-opus-5-6
 setupVersion: 3
 startup:
   quiet: true
