@@ -147,9 +147,11 @@
 /home/.omp/plugins/node_modules/pstack
 /home/.omp/plugins/omp-plugins.lock.json
 /home/.omp/stats.db
+/home/.config/nagi/probe-5d15edc/.crates.toml
+/home/.config/nagi/probe-5d15edc/.crates2.json
+/home/.omp/credential-key.lock
+/home/.omp/stats.db-shm
+/home/.omp/stats.db-wal
 /home/.omp/update/auto-update.json
 /home/.omp/update/auto-update.log
 /home/.omp/update/install.lock
-/home/.omp/credential-key.lock
-/home/.config/nagi/probe-5d15edc/.crates.toml
-/home/.config/nagi/probe-5d15edc/.crates2.json
