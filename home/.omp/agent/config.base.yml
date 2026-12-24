@@ -5,9 +5,15 @@ autolearn:
 browser:
   headless: false
   relay: true
+claudeResets:
+  autoRedeem5h: "no"
+  autoRedeemFable: "yes"
+  autoRedeemWeekly: "yes"
+  salvageHorizonHours: 0
 codexResets:
   autoRedeem5h: "no"
-  autoRedeemWeekly: "no"
+  autoRedeemWeekly: "yes"
+  salvageHorizonHours: 0
 collab:
   autoStart: control
 colorBlindMode: true
