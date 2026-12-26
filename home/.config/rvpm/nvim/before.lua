@@ -181,6 +181,7 @@ vim.keymap.set({ "n", "t" }, "<C-k>", function() tmux_move("k") end, { silent = 
 vim.keymap.set({ "n", "t" }, "<C-l>", function() tmux_move("l") end, { silent = true, noremap = true })
 
 vim.keymap.set("n", "<space><space>", "<cmd>update<cr>", { silent = true, noremap = true })
+vim.keymap.set("n", "<esc><esc>", "<cmd>nohlsearch<cr>", { silent = true, noremap = true })
 vim.keymap.set("n", "<tab>", "%", { silent = true, noremap = true })
 vim.keymap.set("i", "<c-l>", "<C-g>U<Right>", { silent = true, noremap = true })
 
