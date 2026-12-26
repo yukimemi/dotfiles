@@ -40,6 +40,12 @@ listen = '{% if is_windows() %}\\.\pipe\nvim-todoke-{{ group }}{% else %}/tmp/nv
 # is a GUI wrapper (neovide / nvim-qt). Raw `nvim` stays on the console
 # path so it keeps getting a properly wired fresh terminal.
 gui = {{ vars.gui in vars.wrapper_guis }}
+# Bring the reused window to the front after a remote open (todoke > 2.5.1;
+# older versions ignore these keys). raise_window covers Windows.
+raise_window = true
+{% if vars.gui == "neovide" %}
+after_remote = ["NeovideFocus"]
+{% endif %}
 
 {% if vars.gui in vars.wrapper_guis %}
 [todoke.gui.args]

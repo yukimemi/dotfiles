@@ -55,6 +55,16 @@ completion = "path"
 hotkey = "F10"
 hotkey_mode = "activate"
 
+# F12: activate Neovide (start it if needed) and open noren.nvim; while Neovide
+# is focused, toggle noren. See noren.lua. shun grabs F12 globally, so the F12
+# mapping inside nvim never sees the key. conhost --headless hides the console.
+[[apps]]
+name = "Noren (Neovide)"
+path = "conhost"
+args = ["--headless", "nvim", "-l", "~/.config/shun/noren.lua"]
+hotkey = '{% if os == "windows" %}F12{% endif %}'
+hotkey_mode = "launch"
+
 # On Linux (niri) shun turns every hotkey into a compositor-wide bind, so the keys of apps
 # that only exist on Windows/macOS (Outlook, Teams, Slack) stay unbound there instead of
 # stealing their shortcuts from every window. Discord's Ctrl+F12 stays available on Linux.
@@ -158,7 +168,7 @@ args = ["{{ vars.memo_path }}/todo.md"]
 
 [[apps]]
 name = "Open Project"
-path = "neovide"
+path = "todoke"
 args = ["{{ vars.src_path }}/{{ args }}"]
 completion = "path"
 
