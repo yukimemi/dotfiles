@@ -1,3 +1,21 @@
-mm-live.log.err
-*.jsonl
-*.exe
+# The live nagi directory is exposed through the ~/.config junction.
+# Keep runtime data and experiment artifacts local; opt in explicitly.
+*
+!/.gitignore
+!/exp/
+!/exp/alloc-trend100.toml
+!/exp/alloc-trend40.toml
+!/exp/base.toml
+!/exp/dca-shallow.toml
+!/exp/dca-shallow2.toml
+!/lead-paper.toml
+!/mm-tune-shadow-oldgrid-archive.jsonl
+!/nagi-mm-eth-live.toml
+!/nagi-mm-eth-live.toml.short-mm-candidate
+!/nagi-mm-eth-paper.toml
+!/nagi-mm-live.toml
+!/nagi-mm-live.toml.short-mm-candidate
+!/nagi-record-gmo.toml
+!/nagi-run-btc-paper.toml
+!/pair-paper-launch.ps1
+!/pair-paper.toml

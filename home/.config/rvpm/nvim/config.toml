@@ -1,7 +1,7 @@
 # =============================================================================
 # File        : config.toml
 # Author      : yukimemi
-# Last Change : 2026/12/22 23:14:31.
+# Last Change : 2026/12/26 11:13:02.
 # =============================================================================
 
 # rvpm config — https://github.com/yukimemi/rvpm#configuration
@@ -72,7 +72,7 @@ on_cmd = ["/^Ahdr.*$/"]
 
 [[plugins]]
 url = "https://github.com/yukimemi/autocursor.nvim"
-on_cmd = ["/^EnableAutoCursor/", "/^DisableAutoCursor/"]
+on_cmd = ["/^(Enable|Disable)AutoCursor.*$/"]
 on_event = {{ vars.on_ev_idle }}
 setup = {}
 
@@ -155,11 +155,11 @@ on_map = [
 [[plugins]]
 url = "https://github.com/yukimemi/patto.nvim"
 on_map = [
-  { lhs = "ss", mode = "n" },
+  { lhs = "ss", mode = ["n", "x"] },
   { lhs = "<leader>s", mode = "n" },
-  { lhs = "<leader>S", mode = "n" },
+  { lhs = "<leader>S", mode = ["n", "x"] },
 ]
-setup = { jump = "ss", jump_all = "<leader>s", jump_char = "<leader>S" }
+setup = { jump = "ss", jump_all = "<leader>s", jump_char = "<leader>S", visual_mode = true }
 
 # ── files and changes ───────────────────────────
 

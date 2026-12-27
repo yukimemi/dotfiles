@@ -1,0 +1,3 @@
+# Keep shijimi runtime files and machine-local settings out of dotfiles.
+*
+!/.gitignore

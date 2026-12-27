@@ -361,14 +361,14 @@ leg_basis_shadow      = true  # ops ログ行 `mm leg_basis L=…S=… du= dr= d
 #                          # （脚別 floor / gross cap を fill 由来の帳簿に載せる）の合格判定。
 flat_entry_ungated    = false
 hold_secs             = 0
-taker_after_secs      = 0
+taker_after_secs      = 1   # ★ 2026-12-24 0 -> 1: mm 撤退の手仕舞い（残りを taker で決済）
 taker_early_bps       = 0
 max_open_loss_pct = 0
-exit_patience_secs = 360000
+exit_patience_secs = 0   # ★ 2026-12-24 360000 -> 0: mm 撤退の手仕舞い（建値フロアを外して最良気配で決済）
 lot_shadow            = true
 lot_shadow_max        = 0.00016  # lot の 1.6倍（xrp の 16.0/10.0 と同比率）
 lot_shadow_score      = true
-jst_hours             = []
+jst_hours             = [3]   # ★ 2026-12-24 [] -> [3]: 手仕舞い中は新規を出さない（ゲートA）
 imb_gate              = 0.1
 trend_slow_secs       = 300
 trend_fast_secs       = 30
