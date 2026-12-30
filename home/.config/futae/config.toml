@@ -1,0 +1,7 @@
+# futae: https://github.com/yukimemi/futae
+
+# キーを押すと端末でコマンドが動き、選んだ場所へ移動する。
+[pick]
+"<C-p>" = "kiri files"
+"<C-g>" = "kiri grep"
+"gz" = "zoxide query -i"
