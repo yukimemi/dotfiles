@@ -168,15 +168,20 @@ url = "https://github.com/lewis6991/gitsigns.nvim"
 on_event = {{ vars.on_ev_idle }}
 
 [[plugins]]
-url = "https://github.com/nvim-lua/plenary.nvim"
+url = "https://github.com/nvim-tree/nvim-web-devicons"
 lazy = true
 
 [[plugins]]
 url = "https://github.com/yukimemi/futae.nvim"
+depends = ["nvim-web-devicons"]
 on_cmd = ["/^Futae.*$/"]
 on_map = [{ lhs = "<up>", mode = "n" }, { lhs = "<c-up>", mode = "n" }]
 
 # Replaced by futae.nvim. To go back, swap the comments.
+# [[plugins]]
+# url = "https://github.com/nvim-lua/plenary.nvim"
+# lazy = true
+#
 # [[plugins]]
 # url = "https://github.com/mikavilpas/yazi.nvim"
 # depends = ["plenary.nvim"]
