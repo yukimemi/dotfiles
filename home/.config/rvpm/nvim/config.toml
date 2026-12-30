@@ -172,10 +172,16 @@ url = "https://github.com/nvim-lua/plenary.nvim"
 lazy = true
 
 [[plugins]]
-url = "https://github.com/mikavilpas/yazi.nvim"
-depends = ["plenary.nvim"]
-on_cmd = "Yazi"
+url = "https://github.com/yukimemi/futae.nvim"
+on_cmd = ["/^Futae.*$/"]
 on_map = [{ lhs = "<up>", mode = "n" }, { lhs = "<c-up>", mode = "n" }]
+
+# Replaced by futae.nvim. To go back, swap the comments.
+# [[plugins]]
+# url = "https://github.com/mikavilpas/yazi.nvim"
+# depends = ["plenary.nvim"]
+# on_cmd = "Yazi"
+# on_map = [{ lhs = "<up>", mode = "n" }, { lhs = "<c-up>", mode = "n" }]
 
 # ── colorscheme ─────────────────────────────────
 
