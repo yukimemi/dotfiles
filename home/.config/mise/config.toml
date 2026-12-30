@@ -41,6 +41,5 @@ vercel = { version = "latest", allow_builds = [
 ], trust_policy_excludes = [
   "undici",
 ] }
-yazi = "latest"
 yt-dlp = { version = "latest", rename_exe = "yt-dlp" }
 zoxide = "latest"

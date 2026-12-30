@@ -534,7 +534,6 @@ function Install-Tool {
       "windows-terminal",
       "windows-terminal-preview",
       "winmerge",
-      "yazi",
       "yt-dlp",
       "zig",
       "zoxide"

@@ -6,9 +6,7 @@
 
 import type { Plug } from "@yukimemi/dvpm";
 
-import * as fn from "@denops/std/function";
 import { selections } from "../pluginstatus.ts";
-import { execCommand } from "../util.ts";
 
 export const yazi: Plug[] = [
   {
@@ -17,19 +15,5 @@ export const yazi: Plug[] = [
     profiles: ["filer"],
     dependencies: ["https://github.com/nvim-lua/plenary.nvim"],
     cache: { afterFile: `~/.config/nvim/rc/after/yazi.lua` },
-    build: async ({ denops, info }) => {
-      if (
-        (info.isInstalled || info.isUpdated) && info.isLoaded &&
-        (await fn.executable(denops, "ya")) < 1
-      ) {
-        await execCommand(denops, "cargo", ["install", "yazi-cli"]);
-      }
-      if (
-        (info.isInstalled || info.isUpdated) && info.isLoaded &&
-        (await fn.executable(denops, "yazi")) < 1
-      ) {
-        await execCommand(denops, "cargo", ["install", "yazi-fm"]);
-      }
-    },
   },
 ];
