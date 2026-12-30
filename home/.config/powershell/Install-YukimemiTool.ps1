@@ -5,7 +5,9 @@ function Install-YukimemiTool {
   $target = if ($IsWindows -and $arch -eq "X64") {
     @{ Triple = "x86_64-pc-windows-msvc"; Ext = "zip"; Exe = "$Name.exe" }
   } elseif ($IsLinux -and $arch -eq "X64") {
-    @{ Triple = "x86_64-unknown-linux-musl"; Ext = "tar.gz"; Exe = $Name }
+    # The GUI tools link system libraries, so they ship glibc builds only.
+    $libc = if ($Name -in "mihari", "futae") { "gnu" } else { "musl" }
+    @{ Triple = "x86_64-unknown-linux-$libc"; Ext = "tar.gz"; Exe = $Name }
   } elseif ($IsMacOS -and $arch -eq "Arm64") {
     @{ Triple = "aarch64-apple-darwin"; Ext = "tar.gz"; Exe = $Name }
   } else {
