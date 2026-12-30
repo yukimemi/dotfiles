@@ -79,7 +79,7 @@ hotkey = '{% if os != "linux" %}Ctrl+F9{% endif %}'
 hotkey_mode = "activate"
 
 # OS-conditional: Windows Terminal (Windows) / WezTerm (macOS) share the F12 toggle
-# and Ctrl+F10 "open yazi" hotkeys. `os` is resolved from `std::env::consts::OS` at
+# hotkey. `os` is resolved from `std::env::consts::OS` at
 # config-load time, so only the matching OS's hotkey is valid; the other renders to
 # an empty string and is silently skipped as an invalid shortcut (logged as a warning).
 #
@@ -112,16 +112,19 @@ window_app = "Alacritty"
 hotkey = '{% if os == "linux" %}F12{% endif %}'
 hotkey_mode = "toggle"
 
-# yazi: its own named Windows Terminal window ("-w yazi") with a fixed title, so
-# window_app + window_title find it and Ctrl+F10 activates it instead of stacking tabs.
+[[apps]]
+name = "futae"
+path = "futae"
+hotkey = '{% if os != "linux" %}Ctrl+F10{% endif %}'
+hotkey_mode = "activate"
+
+# yazi: its own named Windows Terminal window ("-w yazi") with a fixed title.
 [[apps]]
 name = "yazi (Windows Terminal)"
 path = "wt"
 args = ["-w", "yazi", "new-tab", "--title", "Yazi", "--suppressApplicationTitle", "yazi"]
 window_app = "WindowsTerminal"
 window_title = "Yazi"
-hotkey = '{% if os == "windows" %}Ctrl+F10{% endif %}'
-hotkey_mode = "activate"
 
 [[apps]]
 name = "yazi (WezTerm)"
@@ -129,8 +132,6 @@ path = "wezterm-gui"
 args = ["start", "--", "yazi"]
 window_app = "WezTerm"
 window_title = "yazi"
-hotkey = '{% if os == "macos" %}Ctrl+F10{% endif %}'
-hotkey_mode = "activate"
 
 [[apps]]
 name = "Slack"
