@@ -1,0 +1,9 @@
+# config.toml needs no entry: XDG_CONFIG_HOME points at ~/.config, which is
+# already covered by the home/.config link.
+#
+# The kanade `engawa-peer` job passes its own --config. File-level link, NOT
+# dir-level: that directory also holds the peer's history DB, lock and logs.
+[[link]]
+src = "peer.toml"
+dst = "{{ env(name='LOCALAPPDATA') }}/kanade/engawa-peer/config.toml"
+when = "yui.os == 'windows' and vars.production"

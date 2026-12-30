@@ -2,3 +2,9 @@
 name = "yukimemi"
 trip = true
 trip_file = "vvbfiyukimpdpl36.trip"
+
+# This device's archive only (both values are the maximum). Peers exchange a
+# smaller, fixed window regardless of this setting.
+[history]
+days = 365
+posts = 5000

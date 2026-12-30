@@ -1,0 +1,6 @@
+# Resident public peer started by the kanade job `engawa-peer`.
+# Not named config.*.toml on purpose: engawa would merge it into config.toml.
+# No [identity] here: the peer relays history and must not carry the personal trip.
+[history]
+days = 365
+posts = 5000
