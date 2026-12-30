@@ -1,7 +1,7 @@
 # =============================================================================
 # File        : config.toml
 # Author      : yukimemi
-# Last Change : 2026/12/26 11:13:02.
+# Last Change : 2026/12/31 22:39:48.
 # =============================================================================
 
 # rvpm config — https://github.com/yukimemi/rvpm#configuration
@@ -176,17 +176,6 @@ url = "https://github.com/yukimemi/futae.nvim"
 depends = ["nvim-web-devicons"]
 on_cmd = ["/^Futae.*$/"]
 on_map = [{ lhs = "<up>", mode = "n" }, { lhs = "<c-up>", mode = "n" }]
-
-# Replaced by futae.nvim. To go back, swap the comments.
-# [[plugins]]
-# url = "https://github.com/nvim-lua/plenary.nvim"
-# lazy = true
-#
-# [[plugins]]
-# url = "https://github.com/mikavilpas/yazi.nvim"
-# depends = ["plenary.nvim"]
-# on_cmd = "Yazi"
-# on_map = [{ lhs = "<up>", mode = "n" }, { lhs = "<c-up>", mode = "n" }]
 
 # ── colorscheme ─────────────────────────────────
 
