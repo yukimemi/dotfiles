@@ -215,3 +215,7 @@ lazy = true
 url = "https://github.com/cocopon/iceberg.vim"
 lazy = true
 
+[[plugins]]
+url = "https://github.com/ElDrinko/vespertine-84"
+lazy = true
+
