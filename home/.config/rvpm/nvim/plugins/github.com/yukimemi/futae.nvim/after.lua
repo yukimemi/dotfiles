@@ -6,6 +6,7 @@ vim.keymap.set("n", "<up>", futae.toggle, { desc = "File tree of the working dir
 vim.keymap.set("n", "<s-up>", function()
   futae.toggle({ float = true })
 end, { desc = "Floating file tree of the working directory" })
+vim.keymap.set("n", "<s-down>", "<cmd>FutaePanes<cr>", { desc = "Two file trees side by side" })
 vim.keymap.set("n", "<c-up>", function()
   if vim.bo.filetype == "futae" then
     return futae.close()

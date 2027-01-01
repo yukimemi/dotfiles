@@ -175,7 +175,7 @@ lazy = true
 url = "https://github.com/yukimemi/futae.nvim"
 depends = ["nvim-web-devicons"]
 on_cmd = ["/^Futae.*$/"]
-on_map = [{ lhs = "<up>", mode = "n" }, { lhs = "<s-up>", mode = "n" }, { lhs = "<c-up>", mode = "n" }]
+on_map = [{ lhs = "<up>", mode = "n" }, { lhs = "<s-up>", mode = "n" }, { lhs = "<s-down>", mode = "n" }, { lhs = "<c-up>", mode = "n" }]
 
 # ── colorscheme ─────────────────────────────────
 
