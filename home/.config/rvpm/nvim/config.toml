@@ -92,6 +92,7 @@ setup = {
   magi = true,
   interrupt_key = "<C-c>",
   neovide_redraw = true,
+  notify = true,
   opener = "enew",
   persistent = true,
   repo_root = ["~/src", "~/dotfiles"],
