@@ -205,6 +205,7 @@ require("irodori").setup({
   },
   notifications = {
     position = "top-right",
+    timeout = 10000,
     border = "rounded",
     icons = {
       [level.TRACE] = "",

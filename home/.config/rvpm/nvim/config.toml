@@ -93,6 +93,7 @@ setup = {
   interrupt_key = "<C-c>",
   neovide_redraw = true,
   notify = true,
+  notify_timeout = { input = 15000, finished = 8000 },
   opener = "enew",
   persistent = true,
   repo_root = ["~/src", "~/dotfiles"],
